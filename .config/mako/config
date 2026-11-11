@@ -2,7 +2,7 @@ history=1
 max-history=20
 sort=-time
 
-font=Ubuntu 11
+font=JetBrainsMono Nerd Font Propo 12
 
 group-by=app-name
 max-visible=5

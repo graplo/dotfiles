@@ -1,0 +1,122 @@
+// =====================================================================
+//  WAYBAR HORIZONTAL PARA MANGO: una barra por monitor
+//  Lanzar con:
+//    waybar -c ~/.config/waybar/horizontal.jsonc -s ~/.config/waybar/horizontal.css
+//  Las definiciones de los módulos están en modules-horizontal.jsonc
+//  (los que terminan en #dp o #hdmi existen una vez por monitor)
+// =====================================================================
+[
+  // -------------------------------------------------------------------
+  //  Monitor principal: DP-2 (2K), tags 1 a 5
+  // -------------------------------------------------------------------
+  {
+    "output": "DP-2",
+    "include": [
+      "~/.config/waybar/modules-horizontal.jsonc"
+    ],
+    "reload_style_on_change": true,
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 8,
+    "modules-left": [
+      "image",
+      "custom/bracketsl",
+      "mango/workspaces",
+      "custom/slash",
+      "mango/layout",
+      "custom/bracketsr",
+      "mango/window"
+    ],
+    "modules-center": [
+      "mpris",
+      "clock",
+      "custom/weather"
+    ],
+    "modules-right": [
+      "privacy",
+      // "tray#dp",
+      "group/extras",
+      "custom/bracketsl",
+      "cpu",
+      "custom/slash",
+      "memory",
+      "custom/slash",
+      "temperature",
+      "custom/bracketsr",
+      "custom/bracketsl",
+      "network#dp",
+      "custom/slash",
+      "bluetooth#dp",
+      "custom/bracketsr",
+      "custom/bracketsl",
+      "pulseaudio#vol",
+      "custom/slash",
+      "pulseaudio#mic",
+      "custom/bracketsr",
+      "custom/bracketsl",
+      // "custom/brightness#dp",
+      "custom/brightness",
+      "custom/slash",
+      "custom/notification",
+      // "custom/powerprofile",
+      "custom/slash",
+      "power-profiles-daemon",
+      "custom/slash",
+      "custom/stasis",
+      "custom/bracketsr",
+      "custom/powermenu"
+    ]
+  },
+  // -------------------------------------------------------------------
+  //  Monitor secundario: HDMI-A-1 (Full HD), tags 6 a 9
+  //  Altura y tamaños menores porque la pantalla es más pequeña
+  // -------------------------------------------------------------------
+  {
+    "output": "HDMI-A-1",
+    "include": [
+      "~/.config/waybar/modules-horizontal.jsonc"
+    ],
+    "reload_style_on_change": true,
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "spacing": 6,
+    "modules-left": [
+      "image#hdmi",
+      "custom/bracketsl",
+      "mango/workspaces#hdmi",
+      "custom/slash",
+      "mango/layout",
+      "custom/bracketsr",
+      "mango/window#hdmi"
+    ],
+    "modules-center": [
+      "mpris#hdmi",
+      "clock",
+      "custom/weather"
+    ],
+    "modules-right": [
+      "privacy#hdmi",
+      // "tray#hdmi",
+      "group/extras#hdmi",
+      // "cpu#hdmi",
+      "network#hdmi",
+      "bluetooth#hdmi",
+      "custom/bracketsl",
+      "pulseaudio#vol-hdmi",
+      "custom/slash",
+      "pulseaudio#mic-hdmi",
+      "custom/bracketsr",
+      // "custom/brightness#hdmi",
+      "custom/brightness",
+      "custom/slash",
+      "custom/notification",
+      // "custom/powerprofile",
+      "custom/slash",
+      "power-profiles-daemon",
+      "custom/slash",
+      "custom/powermenu#hdmi"
+    ]
+  }
+]

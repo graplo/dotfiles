@@ -2,13 +2,13 @@
     "name": "Sin Título",
     "sources": [
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Captura de pantalla (PipeWire)",
             "uuid": "91e245fc-e6f9-4dec-8fd3-c1933963342a",
             "id": "pipewire-screen-capture-source",
             "versioned_id": "pipewire-screen-capture-source",
             "settings": {
-                "RestoreToken": "yCXam9vXR_Op8wv3R9jo4A"
+                "RestoreToken": "LCKRZQ_vTZyKIEzQFjzvYg"
             },
             "mixers": 0,
             "sync": 0,
@@ -29,19 +29,19 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "logi de video (V4L2)",
             "uuid": "b57ceb95-8156-40a6-9582-a489e5895870",
             "id": "v4l2_input",
             "versioned_id": "v4l2_input",
             "settings": {
                 "device_id": "/dev/video0",
+                "Power Line Frequency": 0,
                 "input": 0,
                 "pixelformat": 861030210,
                 "resolution": 16492674418800,
                 "framerate": 30,
-                "color_range": 2,
-                "Power Line Frequency": 0
+                "color_range": 2
             },
             "mixers": 0,
             "sync": 0,
@@ -62,7 +62,7 @@
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "fiji",
                     "uuid": "47b8043e-6b9b-472d-9e53-10aa1a4f70a8",
                     "id": "clut_filter",
@@ -70,34 +70,6 @@
                     "settings": {
                         "image_path": "/home/graplo/Imágenes/OBS/LUT_pack/graplo_obs_luts/color/fujifilm/obs_Fuji 400H 1 -.png",
                         "clut_amount": 0.8072
-                    },
-                    "mixers": 0,
-                    "sync": 0,
-                    "flags": 0,
-                    "volume": 1.0,
-                    "balance": 0.5,
-                    "enabled": false,
-                    "muted": false,
-                    "push-to-mute": false,
-                    "push-to-mute-delay": 0,
-                    "push-to-talk": false,
-                    "push-to-talk-delay": 0,
-                    "hotkeys": {},
-                    "deinterlace_mode": 0,
-                    "deinterlace_field_order": 0,
-                    "monitoring_type": 0,
-                    "monitoring_enabled": false,
-                    "private_settings": {}
-                },
-                {
-                    "prev_ver": 553648128,
-                    "name": "kodak potra 160",
-                    "uuid": "f16efd4e-7dab-4d6d-9604-a9c2ba20ece2",
-                    "id": "clut_filter",
-                    "versioned_id": "clut_filter",
-                    "settings": {
-                        "image_path": "/home/graplo/Imágenes/OBS/LUT_pack/graplo_obs_luts/color/kodak/obs_Kodak Portra 160 1 -.png",
-                        "clut_amount": 0.8111
                     },
                     "mixers": 0,
                     "sync": 0,
@@ -118,7 +90,35 @@
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
+                    "name": "kodak potra 160",
+                    "uuid": "f16efd4e-7dab-4d6d-9604-a9c2ba20ece2",
+                    "id": "clut_filter",
+                    "versioned_id": "clut_filter",
+                    "settings": {
+                        "image_path": "/home/graplo/Imágenes/OBS/LUT_pack/graplo_obs_luts/color/kodak/obs_Kodak Portra 160 1 -.png",
+                        "clut_amount": 0.8111
+                    },
+                    "mixers": 0,
+                    "sync": 0,
+                    "flags": 0,
+                    "volume": 1.0,
+                    "balance": 0.5,
+                    "enabled": false,
+                    "muted": false,
+                    "push-to-mute": false,
+                    "push-to-mute-delay": 0,
+                    "push-to-talk": false,
+                    "push-to-talk-delay": 0,
+                    "hotkeys": {},
+                    "deinterlace_mode": 0,
+                    "deinterlace_field_order": 0,
+                    "monitoring_type": 0,
+                    "monitoring_enabled": false,
+                    "private_settings": {}
+                },
+                {
+                    "prev_ver": 553648129,
                     "name": "afga vista 200",
                     "uuid": "88dd492d-d6a0-4077-872e-99308c7b8a89",
                     "id": "clut_filter",
@@ -145,7 +145,7 @@
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "polaroid px 70",
                     "uuid": "9fdaebcb-2603-44c1-926a-9e0f6fdc2ae2",
                     "id": "clut_filter",
@@ -173,7 +173,7 @@
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "kodak 2",
                     "uuid": "c27a8547-a7eb-4afc-9589-2e0557f5ff1f",
                     "id": "clut_filter",
@@ -200,7 +200,7 @@
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "polaroid px-680",
                     "uuid": "e79e3506-ab1a-496a-a741-9eea2b33a8b2",
                     "id": "clut_filter",
@@ -228,7 +228,7 @@
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Corrección de color",
                     "uuid": "c32d3fe9-da7f-445b-9180-fce92622712c",
                     "id": "color_filter",
@@ -259,7 +259,7 @@
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Filtro de enfoque",
                     "uuid": "a4df14d0-2444-435b-9c20-11556639b590",
                     "id": "sharpness_filter",
@@ -288,7 +288,7 @@
             ]
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "circulo",
             "uuid": "69d4cd3d-be38-426e-9f4a-f045a0f456ca",
             "id": "image_source",
@@ -315,7 +315,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Captura de entrada de audio (PipeWire)",
             "uuid": "61f48c53-52f2-42c4-a5e5-45c4b2832a4c",
             "id": "pipewire_audio_input_capture",
@@ -350,7 +350,7 @@
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Eliminación de ruido",
                     "uuid": "a9782e73-3cd7-41c3-95ff-cfbe3b17ac4a",
                     "id": "noise_suppress_filter",
@@ -375,7 +375,7 @@
                     "private_settings": {}
                 },
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Ganancia",
                     "uuid": "ee6ced3e-5adb-47a5-b127-9da33d6fe977",
                     "id": "gain_filter",
@@ -404,13 +404,13 @@
             ]
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Captura de pantalla (PipeWire) 2",
             "uuid": "59998ea1-4cab-40c5-8dcf-578bfe39e7c5",
             "id": "pipewire-screen-capture-source",
             "versioned_id": "pipewire-screen-capture-source",
             "settings": {
-                "RestoreToken": "E94s7HR8wM1ywwzXwrK4Jw"
+                "RestoreToken": "Xav6qC1VGke0W6PEvciW_w"
             },
             "mixers": 0,
             "sync": 0,
@@ -431,7 +431,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "fondo",
             "uuid": "de1b8087-9c16-458e-b74f-aa78292885b3",
             "id": "image_source",
@@ -458,7 +458,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "YT (PipeWire)",
             "uuid": "5ff14f60-df80-46ae-8275-485da56708b5",
             "id": "pipewire_audio_application_capture",
@@ -492,13 +492,13 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Captura de pantalla (PipeWire) 3",
             "uuid": "e34f708f-de51-4290-b891-c8c6826cf3a6",
             "id": "pipewire-screen-capture-source",
             "versioned_id": "pipewire-screen-capture-source",
             "settings": {
-                "RestoreToken": "oLZukVi8pF5oyHrGh0PV0A"
+                "RestoreToken": "7Xv9ehPlGsk0_I7Lpc7e3Q"
             },
             "mixers": 0,
             "sync": 0,
@@ -519,7 +519,7 @@
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Sombra",
                     "uuid": "816cdaa0-3de7-4a3e-bf21-14d810cf8eb7",
                     "id": "obs_shadow_filter",
@@ -549,7 +549,7 @@
             ]
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "logoGraplo",
             "uuid": "04bf2c08-147f-46e2-8960-e7ab077df21a",
             "id": "image_source",
@@ -576,7 +576,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Captura de salida de audio (PipeWire)",
             "uuid": "d9d99aa0-eebd-44cf-807f-1a005453dfb7",
             "id": "pipewire_audio_output_capture",
@@ -585,7 +585,7 @@
                 "TargetName": "easyeffects_sink",
                 "TargetId": 0
             },
-            "mixers": 194,
+            "mixers": 195,
             "sync": 0,
             "flags": 0,
             "volume": 1.0,
@@ -611,7 +611,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Audifonos audio",
             "uuid": "fbd676c6-109f-4812-bdf6-33d0ff893909",
             "id": "pipewire_audio_output_capture",
@@ -646,13 +646,13 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Captura de pantalla (PipeWire) 4",
             "uuid": "313d81ce-75b8-4fb1-bc9d-fae4e3bbdfe5",
             "id": "pipewire-screen-capture-source",
             "versioned_id": "pipewire-screen-capture-source",
             "settings": {
-                "RestoreToken": "UfNv7s9EVPMv1Boq_iKmTg"
+                "RestoreToken": "5wsEpwQYwnI_vDkygApPZg"
             },
             "mixers": 0,
             "sync": 0,
@@ -673,7 +673,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Imagen",
             "uuid": "ba2fae6d-6a97-4237-8485-bf134cd122a6",
             "id": "image_source",
@@ -700,7 +700,7 @@
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Sombra",
                     "uuid": "4babac63-afa1-4a2f-9b05-4cfffd88a6f3",
                     "id": "obs_shadow_filter",
@@ -730,7 +730,7 @@
             ]
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Imagen 2",
             "uuid": "4311b7bf-8805-431c-9cfb-c14e25f4c142",
             "id": "image_source",
@@ -757,7 +757,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Dispositivo de captura de video (V4L2)",
             "uuid": "3bf0de07-9b96-4548-93fa-5b6999eee0c6",
             "id": "v4l2_input",
@@ -782,7 +782,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Dispositivo de captura de vídeo (PipeWire) (BETA)",
             "uuid": "545e3daf-9f98-4f01-9f6c-609d329f4f68",
             "id": "pipewire-camera-source",
@@ -807,7 +807,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Dispositivo de captura de vídeo (PipeWire) (BETA) 2",
             "uuid": "40ba68c8-9710-473c-a9f7-e3671d5832a8",
             "id": "pipewire-camera-source",
@@ -832,13 +832,13 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Captura de pantalla (PipeWire) 5",
             "uuid": "6c4548e1-7ce6-44ef-9dd3-9e33c6b2fc66",
             "id": "pipewire-screen-capture-source",
             "versioned_id": "pipewire-screen-capture-source",
             "settings": {
-                "RestoreToken": "_gsyIU7M8kterVqX92GP2w"
+                "RestoreToken": "oEwB8zW2GQK17k7cehiZYA"
             },
             "mixers": 0,
             "sync": 0,
@@ -859,7 +859,7 @@
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Fondo croma",
                     "uuid": "95511b3c-5aee-4f6d-8d08-14e31b4e7454",
                     "id": "chroma_key_filter",
@@ -886,7 +886,7 @@
             ]
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Multimedia",
             "uuid": "71559ecb-86ad-4079-82bf-93686beb7cfb",
             "id": "ffmpeg_source",
@@ -895,7 +895,7 @@
                 "local_file": "/home/graplo/Imágenes/wallpapers/animated/the-watcher-moewalls-com.mp4",
                 "looping": true
             },
-            "mixers": 255,
+            "mixers": 200,
             "sync": 0,
             "flags": 0,
             "volume": 1.0,
@@ -925,13 +925,13 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Multimedia 2",
             "uuid": "f8f729b1-ecf5-4bdf-9fed-b178647b5199",
             "id": "ffmpeg_source",
             "versioned_id": "ffmpeg_source",
             "settings": {},
-            "mixers": 255,
+            "mixers": 200,
             "sync": 0,
             "flags": 0,
             "volume": 1.0,
@@ -961,7 +961,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Navegador",
             "uuid": "10148f91-9214-44c3-8b98-326b79e8af63",
             "id": "browser_source",
@@ -1000,7 +1000,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Multimedia 3",
             "uuid": "5c21f53a-ed8b-4930-ab5e-88114da4fde7",
             "id": "ffmpeg_source",
@@ -1039,16 +1039,13 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
-            "name": "Captura de salida de audio (PipeWire) 2",
-            "uuid": "48e21633-0c59-438e-8d72-fdc16f236a97",
-            "id": "pipewire_audio_output_capture",
-            "versioned_id": "pipewire_audio_output_capture",
-            "settings": {
-                "TargetName": "alsa_output.usb-MOTU_M2_M2MA070DWT-00.HiFi__Line__sink",
-                "TargetId": 0
-            },
-            "mixers": 255,
+            "prev_ver": 553648129,
+            "name": "Captura de salida de audio (PulseAudio)",
+            "uuid": "6d3413d3-9551-4676-8ce6-b196a9904664",
+            "id": "pulse_output_capture",
+            "versioned_id": "pulse_output_capture",
+            "settings": {},
+            "mixers": 195,
             "sync": 0,
             "flags": 0,
             "volume": 1.0,
@@ -1074,42 +1071,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
-            "name": "Captura de salida de audio (PipeWire) 3",
-            "uuid": "105ee799-478e-41fd-8049-19742f3a7994",
-            "id": "pipewire_audio_output_capture",
-            "versioned_id": "pipewire_audio_output_capture",
-            "settings": {
-                "TargetName": "alsa_output.usb-MOTU_M2_M2MA070DWT-00.HiFi__Line__sink",
-                "TargetId": 0
-            },
-            "mixers": 255,
-            "sync": 0,
-            "flags": 0,
-            "volume": 1.0,
-            "balance": 0.5,
-            "enabled": true,
-            "muted": false,
-            "push-to-mute": false,
-            "push-to-mute-delay": 0,
-            "push-to-talk": false,
-            "push-to-talk-delay": 0,
-            "hotkeys": {
-                "libobs.mute": [],
-                "libobs.unmute": [],
-                "libobs.monitor-on": [],
-                "libobs.monitor-off": [],
-                "libobs.push-to-mute": [],
-                "libobs.push-to-talk": []
-            },
-            "deinterlace_mode": 0,
-            "deinterlace_field_order": 0,
-            "monitoring_type": 0,
-            "monitoring_enabled": false,
-            "private_settings": {}
-        },
-        {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Root1 circular",
             "uuid": "cc657f70-d542-4ff4-988a-7539d8f12d17",
             "id": "scene",
@@ -1139,11 +1101,11 @@
                         "id": 1,
                         "group_item_backup": true,
                         "pos": {
-                            "x": 2412.77978515625,
+                            "x": 2106.430908203125,
                             "y": 102.13603210449219
                         },
                         "pos_rel": {
-                            "x": 1.5733052492141724,
+                            "x": 1.1478207111358643,
                             "y": -0.8581444025039673
                         },
                         "scale": {
@@ -1194,11 +1156,11 @@
                         "id": 3,
                         "group_item_backup": true,
                         "pos": {
-                            "x": 320.9543151855469,
+                            "x": 14.605627059936523,
                             "y": -244.95460510253906
                         },
                         "pos_rel": {
-                            "x": -1.332007884979248,
+                            "x": -1.757492184638977,
                             "y": -1.340214729309082
                         },
                         "scale": {
@@ -1249,11 +1211,11 @@
                         "id": 2,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 167.77993774414062,
+                            "x": -138.56875610351562,
                             "y": -244.95460510253906
                         },
                         "pos_rel": {
-                            "x": -1.5447500944137573,
+                            "x": -1.9702343940734863,
                             "y": -1.340214729309082
                         },
                         "scale": {
@@ -1311,7 +1273,7 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Root2 9X16",
             "uuid": "537d20fd-68e7-4786-98fe-09d07c8893e1",
             "id": "scene",
@@ -1458,7 +1420,7 @@
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Aplicar LUT",
                     "uuid": "cd05adba-d5b5-47bd-bee8-f56651455cfe",
                     "id": "clut_filter",
@@ -1485,13 +1447,13 @@
             ]
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "1 Full camera",
             "uuid": "efdc845b-5484-45ae-9c71-b3b6bd79cbf4",
             "id": "scene",
             "versioned_id": "scene",
             "settings": {
-                "id_counter": 17,
+                "id_counter": 18,
                 "custom_size": false,
                 "items": [
                     {
@@ -1825,61 +1787,6 @@
                         "private_settings": {}
                     },
                     {
-                        "name": "Captura de salida de audio (PipeWire) 2",
-                        "source_uuid": "48e21633-0c59-438e-8d72-fdc16f236a97",
-                        "visible": true,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 2560.0,
-                            "y": 1440.0
-                        },
-                        "align": 5,
-                        "bounds_type": 0,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 17,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
-                        },
-                        "scale": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
-                    },
-                    {
                         "name": "Multimedia",
                         "source_uuid": "71559ecb-86ad-4079-82bf-93686beb7cfb",
                         "visible": true,
@@ -1955,20 +1862,20 @@
                         "id": 11,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 2564.0,
-                            "y": 0.0
+                            "x": 2426.0,
+                            "y": 67.5
                         },
                         "pos_rel": {
-                            "x": 1.7833333015441895,
-                            "y": -1.0
+                            "x": 1.5916666984558105,
+                            "y": -0.90625
                         },
                         "scale": {
-                            "x": -0.6677083373069763,
-                            "y": 0.6675925850868225
+                            "x": -0.6041666865348816,
+                            "y": 0.6041666865348816
                         },
                         "scale_rel": {
-                            "x": -0.6677083373069763,
-                            "y": 0.6675925850868225
+                            "x": -0.6041666865348816,
+                            "y": 0.6041666865348816
                         },
                         "bounds": {
                             "x": 0.0,
@@ -1992,7 +1899,7 @@
                     {
                         "name": "Multimedia 2",
                         "source_uuid": "f8f729b1-ecf5-4bdf-9fed-b178647b5199",
-                        "visible": true,
+                        "visible": false,
                         "locked": false,
                         "rot": 0.0,
                         "scale_ref": {
@@ -2153,6 +2060,61 @@
                             "duration": 300
                         },
                         "private_settings": {}
+                    },
+                    {
+                        "name": "Captura de salida de audio (PulseAudio)",
+                        "source_uuid": "6d3413d3-9551-4676-8ce6-b196a9904664",
+                        "visible": true,
+                        "locked": false,
+                        "rot": 0.0,
+                        "scale_ref": {
+                            "x": 2560.0,
+                            "y": 1440.0
+                        },
+                        "align": 5,
+                        "bounds_type": 0,
+                        "bounds_align": 0,
+                        "bounds_crop": false,
+                        "crop_left": 0,
+                        "crop_top": 0,
+                        "crop_right": 0,
+                        "crop_bottom": 0,
+                        "id": 18,
+                        "group_item_backup": false,
+                        "pos": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "pos_rel": {
+                            "x": -1.7777777910232544,
+                            "y": -1.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "scale_rel": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "bounds": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "bounds_rel": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "scale_filter": "disable",
+                        "blend_method": "default",
+                        "blend_type": "normal",
+                        "show_transition": {
+                            "duration": 300
+                        },
+                        "hide_transition": {
+                            "duration": 300
+                        },
+                        "private_settings": {}
                     }
                 ]
             },
@@ -2186,8 +2148,6 @@
                 "libobs.hide_scene_item.9": [],
                 "libobs.show_scene_item.10": [],
                 "libobs.hide_scene_item.10": [],
-                "libobs.show_scene_item.17": [],
-                "libobs.hide_scene_item.17": [],
                 "libobs.show_scene_item.13": [],
                 "libobs.hide_scene_item.13": [],
                 "libobs.show_scene_item.11": [],
@@ -2197,7 +2157,9 @@
                 "libobs.show_scene_item.16": [],
                 "libobs.hide_scene_item.16": [],
                 "libobs.show_scene_item.15": [],
-                "libobs.hide_scene_item.15": []
+                "libobs.hide_scene_item.15": [],
+                "libobs.show_scene_item.18": [],
+                "libobs.hide_scene_item.18": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -2207,13 +2169,13 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "3 Escena",
             "uuid": "ac6b5b25-e188-4c16-8350-82c45c427fc2",
             "id": "scene",
             "versioned_id": "scene",
             "settings": {
-                "id_counter": 11,
+                "id_counter": 12,
                 "custom_size": false,
                 "items": [
                     {
@@ -2492,61 +2454,6 @@
                         "private_settings": {}
                     },
                     {
-                        "name": "Audifonos audio",
-                        "source_uuid": "fbd676c6-109f-4812-bdf6-33d0ff893909",
-                        "visible": true,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 2560.0,
-                            "y": 1440.0
-                        },
-                        "align": 5,
-                        "bounds_type": 0,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 11,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
-                        },
-                        "scale": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
-                    },
-                    {
                         "name": "logi de video (V4L2)",
                         "source_uuid": "b57ceb95-8156-40a6-9582-a489e5895870",
                         "visible": true,
@@ -2600,6 +2507,61 @@
                             "duration": 300
                         },
                         "private_settings": {}
+                    },
+                    {
+                        "name": "Captura de salida de audio (PulseAudio)",
+                        "source_uuid": "6d3413d3-9551-4676-8ce6-b196a9904664",
+                        "visible": true,
+                        "locked": false,
+                        "rot": 0.0,
+                        "scale_ref": {
+                            "x": 2560.0,
+                            "y": 1440.0
+                        },
+                        "align": 5,
+                        "bounds_type": 0,
+                        "bounds_align": 0,
+                        "bounds_crop": false,
+                        "crop_left": 0,
+                        "crop_top": 0,
+                        "crop_right": 0,
+                        "crop_bottom": 0,
+                        "id": 12,
+                        "group_item_backup": false,
+                        "pos": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "pos_rel": {
+                            "x": -1.7777777910232544,
+                            "y": -1.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "scale_rel": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "bounds": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "bounds_rel": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "scale_filter": "disable",
+                        "blend_method": "default",
+                        "blend_type": "normal",
+                        "show_transition": {
+                            "duration": 300
+                        },
+                        "hide_transition": {
+                            "duration": 300
+                        },
+                        "private_settings": {}
                     }
                 ]
             },
@@ -2631,10 +2593,10 @@
                 "libobs.hide_scene_item.6": [],
                 "libobs.show_scene_item.7": [],
                 "libobs.hide_scene_item.7": [],
-                "libobs.show_scene_item.11": [],
-                "libobs.hide_scene_item.11": [],
                 "libobs.show_scene_item.9": [],
-                "libobs.hide_scene_item.9": []
+                "libobs.hide_scene_item.9": [],
+                "libobs.show_scene_item.12": [],
+                "libobs.hide_scene_item.12": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -2644,20 +2606,20 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "2 Escritorio y cam",
             "uuid": "0192ce1a-fd8b-4143-8a03-1ef324a88e92",
             "id": "scene",
             "versioned_id": "scene",
             "settings": {
-                "id_counter": 17,
+                "id_counter": 18,
                 "custom_size": false,
                 "items": [
                     {
                         "name": "Captura de pantalla (PipeWire)",
                         "source_uuid": "91e245fc-e6f9-4dec-8fd3-c1933963342a",
                         "visible": true,
-                        "locked": true,
+                        "locked": false,
                         "rot": 0.0,
                         "scale_ref": {
                             "x": 2560.0,
@@ -2729,12 +2691,12 @@
                         "id": 7,
                         "group_item_backup": false,
                         "pos": {
-                            "x": -115.0,
-                            "y": 947.0
+                            "x": 122.0,
+                            "y": 938.0
                         },
                         "pos_rel": {
-                            "x": -1.9375,
-                            "y": 0.3152778148651123
+                            "x": -1.6083333492279053,
+                            "y": 0.3027777671813965
                         },
                         "scale": {
                             "x": 0.30859375,
@@ -2874,8 +2836,8 @@
                         "private_settings": {}
                     },
                     {
-                        "name": "Audifonos audio",
-                        "source_uuid": "fbd676c6-109f-4812-bdf6-33d0ff893909",
+                        "name": "Captura de salida de audio (PulseAudio)",
+                        "source_uuid": "6d3413d3-9551-4676-8ce6-b196a9904664",
                         "visible": true,
                         "locked": false,
                         "rot": 0.0,
@@ -2891,62 +2853,7 @@
                         "crop_top": 0,
                         "crop_right": 0,
                         "crop_bottom": 0,
-                        "id": 16,
-                        "group_item_backup": false,
-                        "pos": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
-                        },
-                        "scale": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
-                        },
-                        "bounds": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "bounds_rel": {
-                            "x": 0.0,
-                            "y": 0.0
-                        },
-                        "scale_filter": "disable",
-                        "blend_method": "default",
-                        "blend_type": "normal",
-                        "show_transition": {
-                            "duration": 300
-                        },
-                        "hide_transition": {
-                            "duration": 300
-                        },
-                        "private_settings": {}
-                    },
-                    {
-                        "name": "Captura de salida de audio (PipeWire) 3",
-                        "source_uuid": "105ee799-478e-41fd-8049-19742f3a7994",
-                        "visible": true,
-                        "locked": false,
-                        "rot": 0.0,
-                        "scale_ref": {
-                            "x": 2560.0,
-                            "y": 1440.0
-                        },
-                        "align": 5,
-                        "bounds_type": 0,
-                        "bounds_align": 0,
-                        "bounds_crop": false,
-                        "crop_left": 0,
-                        "crop_top": 0,
-                        "crop_right": 0,
-                        "crop_bottom": 0,
-                        "id": 17,
+                        "id": 18,
                         "group_item_backup": false,
                         "pos": {
                             "x": 0.0,
@@ -3011,10 +2918,8 @@
                 "libobs.hide_scene_item.13": [],
                 "libobs.show_scene_item.14": [],
                 "libobs.hide_scene_item.14": [],
-                "libobs.show_scene_item.16": [],
-                "libobs.hide_scene_item.16": [],
-                "libobs.show_scene_item.17": [],
-                "libobs.hide_scene_item.17": []
+                "libobs.show_scene_item.18": [],
+                "libobs.hide_scene_item.18": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -3024,13 +2929,13 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "4 haft and haft",
             "uuid": "d5989d6d-5d6f-4430-8194-4cb1e7e4698b",
             "id": "scene",
             "versioned_id": "scene",
             "settings": {
-                "id_counter": 10,
+                "id_counter": 11,
                 "custom_size": false,
                 "items": [
                     {
@@ -3274,20 +3179,20 @@
                         "id": 2,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 48.0,
-                            "y": 35.0
+                            "x": 30.0,
+                            "y": 82.0
                         },
                         "pos_rel": {
-                            "x": -1.711111068725586,
-                            "y": -0.9513888955116272
+                            "x": -1.7361112833023071,
+                            "y": -0.8861111402511597
                         },
                         "scale": {
-                            "x": 0.9578670263290405,
-                            "y": 0.9574999809265137
+                            "x": 0.9047337770462036,
+                            "y": 0.9048991203308105
                         },
                         "scale_rel": {
-                            "x": 0.718400239944458,
-                            "y": 0.7181249856948853
+                            "x": 0.6785503029823303,
+                            "y": 0.6786743402481079
                         },
                         "bounds": {
                             "x": 0.0,
@@ -3474,14 +3379,14 @@
                         "private_settings": {}
                     },
                     {
-                        "name": "Captura de salida de audio (PipeWire)",
-                        "source_uuid": "d9d99aa0-eebd-44cf-807f-1a005453dfb7",
+                        "name": "Captura de pantalla (PipeWire) 4",
+                        "source_uuid": "313d81ce-75b8-4fb1-bc9d-fae4e3bbdfe5",
                         "visible": true,
                         "locked": false,
                         "rot": 0.0,
                         "scale_ref": {
-                            "x": 1920.0,
-                            "y": 1080.0
+                            "x": 2560.0,
+                            "y": 1440.0
                         },
                         "align": 5,
                         "bounds_type": 0,
@@ -3491,23 +3396,23 @@
                         "crop_top": 0,
                         "crop_right": 0,
                         "crop_bottom": 0,
-                        "id": 6,
+                        "id": 8,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 0.0,
-                            "y": 0.0
+                            "x": 70.5,
+                            "y": 1445.0
                         },
                         "pos_rel": {
-                            "x": -1.7777777910232544,
-                            "y": -1.0
+                            "x": -1.6795159578323364,
+                            "y": 1.0069444179534912
                         },
                         "scale": {
-                            "x": 1.3333333730697632,
-                            "y": 1.3333333730697632
+                            "x": 0.9618169665336609,
+                            "y": 0.9622641801834106
                         },
                         "scale_rel": {
-                            "x": 1.0,
-                            "y": 1.0
+                            "x": 0.9618169665336609,
+                            "y": 0.9622641801834106
                         },
                         "bounds": {
                             "x": 0.0,
@@ -3529,8 +3434,8 @@
                         "private_settings": {}
                     },
                     {
-                        "name": "Captura de pantalla (PipeWire) 4",
-                        "source_uuid": "313d81ce-75b8-4fb1-bc9d-fae4e3bbdfe5",
+                        "name": "Captura de salida de audio (PulseAudio)",
+                        "source_uuid": "6d3413d3-9551-4676-8ce6-b196a9904664",
                         "visible": true,
                         "locked": false,
                         "rot": 0.0,
@@ -3546,23 +3451,23 @@
                         "crop_top": 0,
                         "crop_right": 0,
                         "crop_bottom": 0,
-                        "id": 8,
+                        "id": 11,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 48.0,
-                            "y": 1203.0
+                            "x": 0.0,
+                            "y": 0.0
                         },
                         "pos_rel": {
-                            "x": -1.711111068725586,
-                            "y": 0.6708333492279053
+                            "x": -1.7777777910232544,
+                            "y": -1.0
                         },
                         "scale": {
-                            "x": 0.9618169665336609,
-                            "y": 0.9622641801834106
+                            "x": 1.0,
+                            "y": 1.0
                         },
                         "scale_rel": {
-                            "x": 0.9618169665336609,
-                            "y": 0.9622641801834106
+                            "x": 1.0,
+                            "y": 1.0
                         },
                         "bounds": {
                             "x": 0.0,
@@ -3619,10 +3524,10 @@
                 "libobs.hide_scene_item.4": [],
                 "libobs.show_scene_item.5": [],
                 "libobs.hide_scene_item.5": [],
-                "libobs.show_scene_item.6": [],
-                "libobs.hide_scene_item.6": [],
                 "libobs.show_scene_item.8": [],
-                "libobs.hide_scene_item.8": []
+                "libobs.hide_scene_item.8": [],
+                "libobs.show_scene_item.11": [],
+                "libobs.hide_scene_item.11": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -3632,13 +3537,13 @@
             "private_settings": {}
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "5 Escritorio y veadotube",
             "uuid": "98645965-1605-4298-96be-6fb4f2e48a2b",
             "id": "scene",
             "versioned_id": "scene",
             "settings": {
-                "id_counter": 6,
+                "id_counter": 7,
                 "custom_size": false,
                 "items": [
                     {
@@ -3882,20 +3787,75 @@
                         "id": 6,
                         "group_item_backup": false,
                         "pos": {
-                            "x": 182.0,
-                            "y": 1004.0
+                            "x": 725.5,
+                            "y": 289.0
                         },
                         "pos_rel": {
-                            "x": -1.524999976158142,
-                            "y": 0.39444446563720703
+                            "x": -0.7701388597488403,
+                            "y": -0.5986111164093018
                         },
                         "scale": {
-                            "x": 0.29439622163772583,
-                            "y": 0.29411765933036804
+                            "x": 1.1747881174087524,
+                            "y": 1.1742497682571411
                         },
                         "scale_rel": {
-                            "x": 0.29439622163772583,
-                            "y": 0.29411765933036804
+                            "x": 1.1747881174087524,
+                            "y": 1.1742497682571411
+                        },
+                        "bounds": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "bounds_rel": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "scale_filter": "disable",
+                        "blend_method": "default",
+                        "blend_type": "normal",
+                        "show_transition": {
+                            "duration": 300
+                        },
+                        "hide_transition": {
+                            "duration": 300
+                        },
+                        "private_settings": {}
+                    },
+                    {
+                        "name": "Captura de salida de audio (PulseAudio)",
+                        "source_uuid": "6d3413d3-9551-4676-8ce6-b196a9904664",
+                        "visible": true,
+                        "locked": false,
+                        "rot": 0.0,
+                        "scale_ref": {
+                            "x": 2560.0,
+                            "y": 1440.0
+                        },
+                        "align": 5,
+                        "bounds_type": 0,
+                        "bounds_align": 0,
+                        "bounds_crop": false,
+                        "crop_left": 0,
+                        "crop_top": 0,
+                        "crop_right": 0,
+                        "crop_bottom": 0,
+                        "id": 7,
+                        "group_item_backup": false,
+                        "pos": {
+                            "x": 0.0,
+                            "y": 0.0
+                        },
+                        "pos_rel": {
+                            "x": -1.7777777910232544,
+                            "y": -1.0
+                        },
+                        "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                        },
+                        "scale_rel": {
+                            "x": 1.0,
+                            "y": 1.0
                         },
                         "bounds": {
                             "x": 0.0,
@@ -3940,7 +3900,9 @@
                 "libobs.show_scene_item.5": [],
                 "libobs.hide_scene_item.5": [],
                 "libobs.show_scene_item.6": [],
-                "libobs.hide_scene_item.6": []
+                "libobs.hide_scene_item.6": [],
+                "libobs.show_scene_item.7": [],
+                "libobs.hide_scene_item.7": []
             },
             "deinterlace_mode": 0,
             "deinterlace_field_order": 0,
@@ -3952,7 +3914,7 @@
     ],
     "groups": [
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Logi Circular",
             "uuid": "19c23d59-38f6-43fa-8a43-f0ec4db1b372",
             "id": "group",
@@ -4100,7 +4062,7 @@
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Imagen máscara/mezcla",
                     "uuid": "61be1b89-dc60-4bf1-a4e2-05f772d867d6",
                     "id": "mask_filter",
@@ -4130,7 +4092,7 @@
             ]
         },
         {
-            "prev_ver": 553648128,
+            "prev_ver": 553648129,
             "name": "Camera 9x16",
             "uuid": "15165144-9dfd-4c70-8b4b-5f802313846e",
             "id": "group",
@@ -4221,7 +4183,7 @@
             "private_settings": {},
             "filters": [
                 {
-                    "prev_ver": 553648128,
+                    "prev_ver": 553648129,
                     "name": "Imagen máscara/mezcla",
                     "uuid": "4a078822-92d0-49e1-b663-17f95c404970",
                     "id": "mask_filter",

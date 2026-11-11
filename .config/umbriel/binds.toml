@@ -11,16 +11,16 @@
 "Mod+space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+V" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Y" = "spawn noctalia msg panel-toggle wallpaper"
-"Mod+Shift+C"   = "spawn noctalia msg panel-toggle launcher /calc"
-"Mod+semicolon" = "spawn noctalia msg panel-toggle launcher /emo"
-"Mod+X"         = "spawn noctalia msg panel-toggle session"
-"Mod+Ctrl+P"    = "spawn noctalia msg power-cycle"
-"Mod+Alt+L"     = "spawn noctalia msg session lock"
-"Mod+Alt+S"     = "spawn noctalia msg settings-toggle"
-"Mod+slash"     = "spawn noctalia msg panel-toggle nightwatch75/file-search:panel"
+"Mod+Shift+C"    = "spawn noctalia msg panel-toggle launcher /calc"
+"Mod+semicolon"  = "spawn noctalia msg panel-toggle launcher /emo"
+"Mod+X"          = "spawn noctalia msg panel-toggle session"
+"Mod+Ctrl+P"     = "spawn noctalia msg power-cycle"
+"Mod+Alt+Period" = "spawn noctalia msg session lock"
+"Mod+Alt+S"      = "spawn noctalia msg settings-toggle"
+"Mod+slash"      = "spawn noctalia msg panel-toggle nightwatch75/file-search:panel"
 
 # rofi
-"Mod+Shift+Space" = { action = "spawn rofi-launch drun", repeat = false }
+# "Mod+Shift+Space" = { action = "spawn rofi-launch drun", repeat = false }
 
 # Capturas
 "Print"            = "spawn noctalia msg screenshot-region"
@@ -67,10 +67,10 @@
 "Mod+Shift+Right" = "column-move-right"
 "Mod+Shift+L" = "column-move-right"
 
-"Alt+H" = { action = "window-swap-left", repeat = false }
-"Alt+L" = { action = "window-swap-right", repeat = false }
-"Alt+J" = { action = "window-swap-down", repeat = false }
-"Alt+K" = { action = "window-swap-up",   repeat = false }
+"mod+Alt+H" = { action = "window-swap-left", repeat = false }
+"mod+Alt+L" = { action = "window-swap-right", repeat = false }
+"mod+Alt+J" = { action = "window-swap-down", repeat = false }
+"mod+Alt+K" = { action = "window-swap-up",   repeat = false }
 
 "Mod+Ctrl+I" = "workspace-move-up"
 "Mod+Ctrl+U" = "workspace-move-down"
@@ -95,8 +95,10 @@
 "Mod+W" = "column-toggle-tabbed"
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left"  = "column-focus-tab-previous"
-"Mod+Comma"  = "column-focus-tab-previous"
-"Mod+Period" = "column-focus-tab-next"
+"Alt+L" = "column-focus-tab-next"
+"Alt+H"  = "column-focus-tab-previous"
+# "Mod+Comma"  = "column-focus-tab-previous"
+# "Mod+Period" = "column-focus-tab-next"
 "Mod+Shift+Comma"  = "column-move-tab-previous"
 "Mod+Shift+Period" = "column-move-tab-next"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"

@@ -80,7 +80,7 @@ default:
 
   lock_screen:
     timeout 900 # 15 minute(s)
-    command "hlock"
+    command "$HOME/.local/bin/hlock"
 
     # Optional per-step notification:
     notification "Locking in 10 seconds"
@@ -89,10 +89,10 @@ default:
   end
 
   dpms:
-    timeout 60 # 1 minute(s) after lock
-    command "niri msg action power-off-monitors"
-    resume_command "niri msg action power-on-monitors"
-  end
+  timeout 60
+  command "mmsg dispatch sleep_monitor,DP-2; mmsg dispatch sleep_monitor,HDMI-A-1"
+  resume_command "mmsg dispatch wakeup_monitor,DP-2; mmsg dispatch wakeup_monitor,HDMI-A-1"
+end
 
   suspend:
     timeout 1800 # 30 minute(s) after dpms

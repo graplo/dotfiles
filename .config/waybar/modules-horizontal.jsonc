@@ -1,0 +1,568 @@
+// =====================================================================
+//  MÓDULOS DE LA BARRA HORIZONTAL (mango)
+//  Aquí solo van las definiciones. Qué módulos lleva cada barra
+//  se decide en horizontal.jsonc.
+//
+//  Los módulos que dependen del tamaño de letra existen dos veces:
+//    nombre#dp    -> monitor DP-2 (2K)
+//    nombre#hdmi  -> monitor HDMI-A-1 (Full HD, más pequeño)
+//  Los tamaños (size='..pt', icon-size) están escritos en cada copia.
+// =====================================================================
+{
+  // ===================================================================
+  //  MANGO: layout (igual en las dos barras)
+  // ===================================================================
+  "mango/layout": {
+    "format": "{symbol}",
+    "format-T": "󰕴 {symbol}", // tile
+    "format-S": "󱒆 {symbol}", // scroller
+    "format-M": "󰍹 {symbol}", // monocle
+    "format-G": "󰕰 {symbol}", // grid
+    "format-K": "󱢯 {symbol}", // deck
+    "format-CT": "󰕵 {symbol}", // center_tile
+    "format-VT": "󱇘 {symbol}", // vertical_tile
+    "format-RT": "󰕮 {symbol}", // right_tile
+    "format-VS": "󰕏 {symbol}", // vertical_scroller
+    "format-VG": "󰹬 {symbol}", // vertical_grid
+    "format-VK": "󰛇 {symbol}", // vertical_deck
+    "format-DW": "󰏖 {symbol}", // dwindle
+    "format-F": "󰕯 {symbol}", // fair
+    "format-VF": "󰕴 {symbol}" // vertical_fair (mismo glifo que tile)
+  },
+  // ===================================================================
+  //  GRAPLO: Logo
+  // ===================================================================
+  "image": {
+    "path": "/home/graplo/.config/waybar/icons/favicon-32x32.png",
+    "size": 22,
+    "on-click": "fuzzel"
+  },
+  // ===================================================================
+  //  CENTRO: clima y reloj (sin tamaños propios, se ajustan por CSS)
+  // ===================================================================
+  "custom/weather": {
+    "format": "{}",
+    "interval": 1800,
+    "exec": "~/.config/waybar/scripts/weather.sh",
+    "tooltip": false,
+    "on-click": "foot --title weathr -e weathr",
+    "on-click-middle": "foot --title weathr -e weathr",
+    "on-click-right": "~/.config/waybar/scripts/weather-notify.sh"
+  },
+  // "clock": {
+  //   "interval": 60,
+  //   "format": "[ {:%H:%M • %a %d %b} ]",
+  //   "tooltip-format": "<tt><small>{calendar}</small></tt>",
+  //   "on-click": "~/.config/eww/scripts/eww-toggle calendar-panel"
+  // },
+  "clock": {
+    "interval": 60,
+    "format": "[ {:%H:%M • %a %d %b} ]",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "on-click": "foot --title timr -e timr",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "first-day-of-week": 1,
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#bd93f9'><b>{}</b></span>",
+        "days": "<span color='#f8f8f2'>{}</span>",
+        "weeks": "<span color='#6272a4'>W{}</span>",
+        "weekdays": "<span color='#8be9fd'><b>{}</b></span>",
+        "today": "<span color='#ff79c6'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+  // ===================================================================
+  //  DERECHA: módulos sin tamaño propio (el glifo lo da el script)
+  // ===================================================================
+  // Notificaciones (mako): clic = no molestar, derecho = última, medio = limpiar
+  "custom/notification": {
+    "exec": "~/.config/waybar/scripts/mako-status.sh",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 10,
+    "signal": 10,
+    "tooltip": true,
+    "on-click": "sh -c 'makoctl mode -t do-not-disturb; pkill -RTMIN+10 waybar'",
+    "on-click-right": "makoctl restore",
+    "on-click-middle": "makoctl dismiss --all"
+  },
+  // Perfil de energía: clic = selector, derecho = ciclar (señal 9)
+  // "custom/powerprofile": {
+  //   "exec": "~/.config/waybar/scripts/powerprofile-icon.sh",
+  //   "return-type": "json",
+  //   "interval": 5,
+  //   "signal": 9,
+  //   "format": "{}",
+  //   "on-click": "~/.config/fuzzel/dmenu/fuzzel-profile.sh",
+  //   "on-click-right": "~/.config/waybar/scripts/powerprofile-cycle.sh",
+  //   "tooltip": false
+  // },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Profile: {profile}",
+    "tooltip": true,
+    "format-icons": {
+      "performance": "",
+      "balanced": "",
+      "power-saver": "󰌪"
+    }
+  },
+  "custom/bracketsl": {
+    "format": "[",
+    "tooltip": false
+  },
+  "custom/bracketsr": {
+    "format": "]",
+    "tooltip": false
+  },
+  "custom/slash": {
+    "format": "/",
+    "tooltip": false
+  },
+  // ===================================================================
+  //  [dp] MANGO: tags con fantasmas de Pac-Man y el número al lado
+  // ===================================================================
+  "mango/workspaces": {
+    "format": "{icon}<span size='10pt' rise='-2pt'>{index}</span>",
+    "hide-empty": false,
+    "tag-filter": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "on-click": "activate",
+    "on-click-right": "toggle",
+    "overview-label": "OVERVIEW",
+    "format-icons": {
+      "active": "󰮯",
+      "default": "󰊠",
+      "empty": "", // antes 󱙝
+      "urgent": "󰊠"
+    }
+  },
+  // [dp] Título de la ventana enfocada (largo máximo distinto por barra)
+  "mango/window": {
+    "format": "{}",
+    "max-length": 30,
+    "icon": true,
+    "icon-size": 15
+  },
+  // [dp] Privacidad: aparece solo si hay screenshare activo (ignora OBS)
+  "privacy": {
+    "icon-size": 12,
+    "transition-duration": 250,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": false
+      }
+    ],
+    "ignore": [
+      {
+        // "type": "screenshare",
+        // "name": "obs"
+      }
+    ]
+  },
+  // [dp] Multimedia (MPRIS): clic = play/pausa, derecho = siguiente, medio = anterior
+  "mpris": {
+    "format": "<span size='11pt'>{status_icon}</span>",
+    "status-icons": {
+      "playing": "󰏤",
+      "paused": "",
+      "stopped": "󰓛"
+    },
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous",
+    "tooltip": true,
+    "tooltip-format": "{title}"
+  },
+  // Grupo tray: menú de apagado (custom/menu) + bandeja de iconos del sistema
+  "group/extras": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 400,
+      "children-class": "extras",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/menu#dp",
+      "tray#dp"
+    ]
+  },
+  // Flecha que despliega la bandeja
+  "custom/menu#dp": {
+    "format": "<span size='11pt'>󰅁</span>",
+    "tooltip": false
+  },
+  // [dp] Bandeja del sistema
+  "tray#dp": {
+    "spacing": 8,
+    "reverse-direction": true,
+    "icon-size": 12,
+    "show-passive-items": false
+  },
+  "cpu": {
+    "interval": 10,
+    "format": " {}%",
+    "max-length": 10,
+    "on-click": "foot --title btop -e btop"
+  },
+  // "memory": {
+  //   "interval": 30,
+  //   "format": " {used:0.1f}G"
+  // },
+  // "memory": {
+  //   "interval": 30,
+  //   "format": "{icon} {used:0.1f}G",
+  //   "format-icons": {
+  //     "low": "󰾆",
+  //     "medium": "󰾅",
+  //     "high": "󰓅"
+  //   },
+  //   "states": {
+  //     "medium": 50,
+  //     "high": 80
+  //   },
+  //   "tooltip": true
+  // },
+  "memory": {
+    "interval": 30,
+    "format": "{icon} {used:0.1f}G",
+    "format-icons": {
+      "default": "󰾆",
+      "warning": "󰾅",
+      "critical": "󰓅"
+    },
+    "states": {
+      "warning": 50,
+      "critical": 80
+    },
+    "tooltip": true,
+    "on-click": "foot --title nvtop -e nvtop"
+  },
+  "temperature": {
+    "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
+    "interval": 5,
+    "format": "{icon} {temperatureC}°C",
+    "format-icons": [
+      "",
+      "",
+      ""
+    ],
+    "warning-threshold": 65,
+    "critical-threshold": 85,
+    "format-warning": "{icon} {temperatureC}°C",
+    "format-critical": "{icon} {temperatureC}°C",
+    "tooltip": true,
+    "on-click": "foot --title htop -e htop"
+  },
+  // "temperature": {
+  //   "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
+  //   "interval": 5,
+  //   "format": " {temperatureC}°C",
+  //   "critical-threshold": 85,
+  //   "format-critical": " {temperatureC}°C",
+  //   "tooltip": true
+  // },
+  // [dp] Red
+  "network#dp": {
+    "format-icons": {
+      "wifi": [
+        "<span size='11pt'>󰤯</span>",
+        "<span size='11pt'>󰤟</span>",
+        "<span size='11pt'>󰤢</span>",
+        "<span size='11pt'>󰤥</span>",
+        "<span size='11pt'>󰤨</span>"
+      ],
+      "ethernet": "<span size='11pt'>󰈀</span>",
+      "disabled": "<span size='11pt'>󰤭</span>",
+      "disconnected": "<span size='11pt'>󰤩</span>"
+    },
+    "format-wifi": "{icon}",
+    "format-ethernet": "{icon}",
+    "format-disconnected": "{icon}",
+    "format-disabled": "{icon}",
+    "interval": 5,
+    "tooltip-format": "{ifname}\t{ipaddr}",
+    "on-click": "sh -c 'rfkill unblock wifi && foot --title impala -e impala'",
+    "on-click-right": "nm-connection-editor",
+    "tooltip": true,
+    "max-length": 20
+  },
+  // [dp] Bluetooth: clic = encender/apagar, derecho = bluetui
+  "bluetooth#dp": {
+    "interval": 5,
+    "format-on": "<span size='11pt'>󰂯</span>",
+    "format-off": "<span size='11pt'>󰂲</span>",
+    "format-disabled": "<span size='11pt'>󰂲</span>",
+    "format-connected": "<span size='11pt'>󰂱</span>",
+    "format-no-controller": "<span size='11pt'>󰂯</span>",
+    "tooltip": true,
+    "tooltip-format": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_address} | Battery: {device_battery_percentage}%",
+    "on-click": "rfkill toggle bluetooth",
+    "on-click-right": "sh -c 'rfkill unblock bluetooth && foot --title bluetui -e bluetui'"
+  },
+  // [dp] Volumen de salida
+  "pulseaudio#vol": {
+    "interval": 1,
+    "format": "{icon} {volume}%",
+    "format-icons": {
+      "headphone": [
+        "<span size='11pt'>󰋋</span>"
+      ],
+      "default": [
+        "<span size='10pt'>󰕿</span>",
+        "<span size='11pt'>󰖀</span>",
+        "<span size='12pt'>󰕾</span>"
+      ]
+    },
+    "format-muted": "<span size='12pt'>󰝟</span> {volume}%",
+    "scroll-step": 5,
+    "reverse-scrolling": true,
+    "on-click": "foot --title wiremix -e wiremix",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "tooltip": true,
+    "tooltip-format": "Volume: {volume}%\n{desc}"
+  },
+  // [dp] Micrófono: clic = mutear, derecho = wiremix (grabación)
+  "pulseaudio#mic": {
+    "format": "{format_source}",
+    "format-source": "<span size='12pt'>󰍬</span>",
+    "format-source-muted": "<span size='12pt'>󰍭</span>",
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "on-click-right": "foot --title wiremix -e wiremix --tab recording",
+    "tooltip": false
+  },
+  // [dp] Brillo del monitor: solo muestra el nivel, clic abre brightctrl
+  "custom/brightness": {
+    "exec": "brightctrl waybar",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 10,
+    "tooltip": true,
+    "on-scroll-up": "brightctrl set all +5",
+    "on-scroll-down": "brightctrl set all -5",
+    "on-click": "foot --title brightctrl -e brightctrl"
+  },
+  "custom/stasis": {
+    "exec": "~/.config/waybar/scripts/stasis-status.sh",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 2,
+    "on-click": "stasis toggle-inhibit",
+    "tooltip": true
+  },
+  // [dp] Menú de apagado
+  "custom/powermenu": {
+    "format": "<span size='13pt'>󰐥</span>",
+    "on-click": "~/.local/bin/wlogout-launch",
+    "tooltip": false
+  },
+  // ===================================================================
+  //  [hdmi] MANGO: tags con fantasmas de Pac-Man y el número al lado
+  // ===================================================================
+  "mango/workspaces#hdmi": {
+    "format": "{icon}<span size='8pt' rise='-1pt'>{index}</span>",
+    "hide-empty": false,
+    "tag-filter": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "on-click": "activate",
+    "on-click-right": "toggle",
+    "overview-label": "OVERVIEW",
+    "format-icons": {
+      "active": "󰮯",
+      "default": "󰊠",
+      "empty": "",
+      "urgent": "󰊠"
+    }
+  },
+  // [hdmi] Título de la ventana enfocada (largo máximo distinto por barra)
+  "mango/window#hdmi": {
+    "format": "{}",
+    "max-length": 20,
+    "icon": true,
+    "icon-size": 13
+  },
+  // [hdmi] Privacidad: aparece solo si hay screenshare activo (ignora OBS)
+  "privacy#hdmi": {
+    "icon-size": 12,
+    "transition-duration": 250,
+    "modules": [
+      {
+        "type": "screenshare",
+        "tooltip": false
+      }
+    ],
+    "ignore": [
+      {
+        "type": "screenshare",
+        "name": "obs"
+      }
+    ]
+  },
+  // ===================================================================
+  //  GRAPLO: Logo
+  // ===================================================================
+  "image#hdmi": {
+    "path": "/home/graplo/.config/waybar/icons/favicon-32x32.png",
+    "size": 20,
+    "on-click": "fuzzel"
+  },
+  // [hdmi] Multimedia (MPRIS): clic = play/pausa, derecho = siguiente, medio = anterior
+  "mpris#hdmi": {
+    "format": "<span size='9pt'>{status_icon}</span>",
+    "status-icons": {
+      "playing": "󰏤",
+      "paused": "",
+      "stopped": "󰓛"
+    },
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous",
+    "tooltip": true,
+    "tooltip-format": "{title}"
+  },
+  // Grupo tray: menú de apagado (custom/menu) + bandeja de iconos del sistema
+  "group/extras#hdmi": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 400,
+      "children-class": "extras",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/menu#hdmi",
+      "tray#hdmi"
+    ]
+  },
+  // [hdmi] Bandeja del sistema
+  "tray#hdmi": {
+    "spacing": 8,
+    "reverse-direction": true,
+    "icon-size": 10,
+    "show-passive-items": false
+  },
+  // Flecha que despliega la bandeja
+  "custom/menu#hdmi": {
+    "format": "<span size='9pt'>󰅁</span>",
+    "tooltip": false
+  },
+  // [hdmi] CPU: barras braille según la carga
+  "cpu#hdmi": {
+    "format": "{icon}",
+    "format-icons": [
+      "<span size='11pt'>⠁</span>",
+      "<span size='11pt'>⠉</span>",
+      "<span size='11pt'>⠙</span>",
+      "<span size='11pt'>⠛</span>",
+      "<span size='11pt'>⠟</span>",
+      "<span size='11pt'>⠿</span>"
+    ],
+    "interval": 1,
+    "tooltip": true,
+    "tooltip-format": "CPU Frequency: {avg_frequency} GHz",
+    "on-click": "~/.config/eww/scripts/eww-toggle dashboard-panel",
+    "on-click-middle": "foot --title btop -e nvtop",
+    "on-click-right": "foot --title btop -e btop"
+  },
+  // [hdmi] Red
+  "network#hdmi": {
+    "format-icons": {
+      "wifi": [
+        "<span size='10pt'>󰤯</span>",
+        "<span size='10pt'>󰤟</span>",
+        "<span size='10pt'>󰤢</span>",
+        "<span size='10pt'>󰤥</span>",
+        "<span size='10pt'>󰤨</span>"
+      ],
+      "ethernet": "<span size='10pt'>󰈀</span>",
+      "disabled": "<span size='10pt'>󰤭</span>",
+      "disconnected": "<span size='10pt'>󰤩</span>"
+    },
+    "format-wifi": "{icon}",
+    "format-ethernet": "{icon}",
+    "format-disconnected": "{icon}",
+    "format-disabled": "{icon}",
+    "interval": 5,
+    "tooltip-format": "{ifname}\t{ipaddr}",
+    "on-click": "sh -c 'rfkill unblock wifi && foot --title impala -e impala'",
+    "on-click-right": "nm-connection-editor",
+    "tooltip": true,
+    "max-length": 20
+  },
+  // [hdmi] Bluetooth: clic = encender/apagar, derecho = bluetui
+  "bluetooth#hdmi": {
+    "interval": 5,
+    "format-on": "<span size='9pt'>󰂯</span>",
+    "format-off": "<span size='9pt'>󰂲</span>",
+    "format-disabled": "<span size='9pt'>󰂲</span>",
+    "format-connected": "<span size='9pt'>󰂱</span>",
+    "format-no-controller": "<span size='9pt'>󰂯</span>",
+    "tooltip": true,
+    "tooltip-forat": "{device_enumerate}",
+    "tooltip-format-enumerate-conected": "{device_address}",
+    "tooltip-format-enumerate-conncted-battery": "{device_address} | Battery: {device_battery_percentage}%",
+    "on-click": "rfkill toggle bluetooh",
+    "on-click-right": "sh -c 'rfkill unblock bluetooth && foot --title bluetui -e bluetui'"
+  },
+  // [hdmi] Volumen de salida
+  "pulseaudio#vol-hdmi": {
+    "interval": 1,
+    "format": "{icon} {volume}%",
+    "format-icons": [
+      "<span size='10pt'>󰕿</span>",
+      "<span size='10pt'>󰖀</span>",
+      "<span size='10pt'>󰕾</span>"
+    ],
+    "format-muted": "<span size='10pt'>󰝟</span> {volume}%",
+    "scroll-step": 5,
+    "reverse-scrolling": true,
+    "on-click": "~/.config/eww/scripts/eww-toggle audio-panel",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "tooltip": true,
+    "tooltip-format": "Volume: {volume}%\n{desc}"
+  },
+  // [hdmi] Micrófono: clic = mutear, derecho = wiremix (grabación)
+  "pulseaudio#mic-hdmi": {
+    "format": "{format_source}",
+    "format-source": "<span size='10pt'>󰍬</span>",
+    "format-source-muted": "<span size='10pt'>󰍭</span>",
+    "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+    "on-click-right": "foot --title wiremix -e wiremix --tab recording",
+    "tooltip": false
+  },
+  // [hdmi] Menú de apagado
+  "custom/powermenu#hdmi": {
+    "format": "<span size='11pt'>󰐥</span>",
+    "on-click": "~/.local/bin/wlogout-launch",
+    "tooltip": false
+  }
+}

@@ -39,12 +39,16 @@ default_position = { x = 0, y = 0 }
 
 [[window_rule]]
 match.app_id = "^(impala|bluetui|wiremix)$"
+default_scratchpad = "default"
+default_focused = true
 default_floating = true
 default_floating_size_px = { width = 770, height = 860 }
 default_position = { x = 0, y = 0 }
 
 [[window_rule]]
 match.app_id = "^btop$"
+default_scratchpad = "default"
+default_focused = true
 default_floating = true
 default_floating_size_px = { width = 1280, height = 820 }
 default_position = { x = 0, y = 0 }

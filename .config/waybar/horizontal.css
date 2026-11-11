@@ -1,0 +1,334 @@
+@import "./colors.css";
+
+/* =====================================================================
+   BASE (las dos barras)
+   ===================================================================== */
+* {
+  font-family: "JetBrainsMono Nerd Font Propo";
+  border-radius: 0;
+  box-shadow: none;
+}
+
+window#waybar {
+  background: @background;
+  color: @foreground;
+}
+
+/* Tamaño de letra y espacios por monitor */
+window#waybar.DP-2 * {
+  font-size: 13px;
+}
+
+window#waybar.HDMI-A-1 * {
+  font-size: 11px;
+}
+
+/* Hover común */
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#custom-brightness:hover,
+#clock:hover,
+#mpris:hover,
+#custom-weather:hover,
+#custom-brightness:hover,
+#custom-notification:hover,
+#custom-powermenu:hover {
+  opacity: 0.5;
+}
+
+/* Relleno horizontal de los módulos de la derecha */
+#cpu,
+#network,
+#bluetooth,
+#pulseaudio,
+#mpris,
+#privacy,
+#custom-brightness,
+#custom-notification,
+#custom-powerprofile,
+#custom-powermenu,
+#custom-weather,
+#clock {
+  padding: 0 4px;
+}
+
+window#waybar.HDMI-A-1 #cpu,
+window#waybar.HDMI-A-1 #network,
+window#waybar.HDMI-A-1 #bluetooth,
+window#waybar.HDMI-A-1 #pulseaudio,
+window#waybar.HDMI-A-1 #mpris,
+window#waybar.HDMI-A-1 #privacy,
+window#waybar.HDMI-A-1 #custom-brightness,
+window#waybar.HDMI-A-1 #custom-notification,
+window#waybar.HDMI-A-1 #custom-powerprofile,
+window#waybar.HDMI-A-1 #custom-powermenu,
+window#waybar.HDMI-A-1 #custom-weather,
+window#waybar.HDMI-A-1 #clock {
+  padding: 0 2px;
+}
+
+/* =====================================================================
+   MANGO: tags (fantasmas de Pac-Man), layout y ventana
+   ===================================================================== */
+#workspaces button {
+  min-width: 0;
+  padding: 0 4px;
+  color: @color8;
+  background: none;
+  border: none;
+}
+
+window#waybar.HDMI-A-1 #workspaces button {
+  padding: 0 3px;
+}
+
+#workspaces button:nth-child(1) {
+  color: @color4;
+}
+
+#workspaces button:nth-child(2) {
+  color: @color5;
+}
+
+#workspaces button:nth-child(3) {
+  color: @color6;
+}
+
+#workspaces button:nth-child(4) {
+  color: @color2;
+}
+
+#workspaces button:nth-child(5) {
+  color: @color16;
+}
+
+#workspaces button:nth-child(6) {
+  color: @color1;
+}
+
+#workspaces button:nth-child(7) {
+  color: @color12;
+}
+
+#workspaces button:nth-child(8) {
+  color: @color14;
+}
+
+#workspaces button:nth-child(9) {
+  color: @color9;
+}
+
+#workspaces button.empty {
+  color: @color8;
+}
+
+#workspaces button.active {
+  color: @color3;
+}
+
+#workspaces button.urgent {
+  color: @color1;
+}
+
+#workspaces button.overview {
+  color: @background;
+  background: @color1;
+}
+
+#layout {
+  color: @color4;
+  padding: 0 4px;
+}
+
+#window {
+  color: @foreground;
+  padding: 0 4px;
+}
+
+.empty #window {
+  padding: 0;
+}
+
+/* =====================================================================
+   CENTRO
+   ===================================================================== */
+#custom-weather {
+  color: @color6;
+}
+
+#clock {
+  color: @color4;
+}
+
+/* =====================================================================
+   DERECHA
+   ===================================================================== */
+#cpu {
+  color: @color4;
+}
+
+/* control de memoria */
+#memory {
+  color: @color6;
+}
+
+#memory.warning {
+  color: @color16;
+}
+
+#memory.critical {
+  color: @color1;
+}
+
+/* control de temperatura */
+#temperature {
+  color: @color6;
+}
+
+#temperature.warning {
+  color: @color16;
+}
+
+#temperature.critical {
+  color: @color1;
+}
+
+#mpris {
+  color: @color4;
+}
+
+#privacy {
+  color: @color3;
+  margin: 0 4px;
+}
+
+/* Red */
+#network.wifi {
+  color: @color2;
+}
+
+#network.ethernet {
+  color: @color4;
+}
+
+#network.disabled {
+  color: @color1;
+}
+
+#network.disconnected {
+  color: @color1;
+}
+
+/* Bluetooth */
+#bluetooth {
+  color: @foreground;
+}
+
+#bluetooth.disabled {
+  color: @color1;
+}
+
+#bluetooth.connected {
+  color: @color4;
+}
+
+/* Volumen y micrófono */
+#pulseaudio {
+  color: @foreground;
+}
+
+#pulseaudio.sink-muted:not(.mic-dp):not(.mic-hdmi) {
+  color: @color3;
+}
+
+#pulseaudio.mic-dp.source-muted,
+#pulseaudio.mic-hdmi.source-muted {
+  color: @color1;
+}
+
+/* Brillo */
+#custom-brightness {
+  color: @color3;
+}
+
+/* Notificaciones (mako) */
+#custom-notification {
+  color: @foreground;
+}
+
+#custom-notification.dnd {
+  color: @color1;
+}
+
+/* Perfil de energía */
+#custom-powerprofile.performance {
+  color: @color16;
+}
+
+#custom-powerprofile.balanced {
+  color: @color6;
+}
+
+#custom-powerprofile.power-saver {
+  color: @color2;
+}
+
+/* Menú de apagado */
+#custom-powermenu {
+  color: @color1;
+}
+
+#custom-stasis.paused {
+  color: @color4;
+}
+
+#custom-stasis.active {
+  color: @foreground;
+}
+
+#custom-stasis.unknown {
+  color: @color8;
+}
+
+/* =====================================================================
+   TOOLTIPS
+   ===================================================================== */
+tooltip {
+  background: @background;
+  border: 1px solid @foreground;
+}
+
+tooltip * {
+  color: @foreground;
+  margin: 2px;
+  background: @background;
+}
+
+#custom-bracketsr,
+#custom-bracketsl {
+  color: @color8;
+  margin: 0 -2px;
+}
+
+#custom-slash {
+  color: @color8;
+  margin: 0 -2px;
+}
+
+/* Perfiles de energía power profile */
+
+#power-profiles-daemon.performance {
+  color: @color1;
+}
+
+#power-profiles-daemon.balanced {
+  color: @color6;
+}
+
+#power-profiles-daemon.power-saver {
+  color: @color2;
+}

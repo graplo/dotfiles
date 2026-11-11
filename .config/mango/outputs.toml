@@ -1,0 +1,24 @@
+# =====================================================================
+#  Configuración de Monitores
+# =====================================================================
+
+# Monitor principal (DP-2) 2K a 165Hz en la posición de origen
+[[rule.monitor_rule]]
+name = "^DP-2$"
+width = 2560
+height = 1440
+refresh = 165
+x = 0
+y = 0
+scale = 1
+primary = 1
+
+# Monitor secundario (HDMI-A-1) 1080p a 100Hz con el desfase vertical de 280px
+[[rule.monitor_rule]]
+name = "^HDMI-A-1$"
+width = 1920
+height = 1080
+refresh = 100
+x = 2560
+y = 280
+scale = 1

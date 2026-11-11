@@ -1,0 +1,324 @@
+# =====================================================================
+#  BINDS DE MANGO (formato TOML)
+#  Equivale a binds.conf. Se carga desde config.conf con:
+#      source=~/.config/mango/binds.toml
+#
+#  Mod = SUPER | navegar = Mod+tecla | mover = Mod+Shift
+#  monitores = Mod+Ctrl | lanzar apps = Mod+Alt
+#
+#  CÓMO ESTÁ ORGANIZADO ESTE ARCHIVO
+#    [bind.default]       atajos normales (casi todo)
+#    [bind.default.lock]  atajos que funcionan con la pantalla bloqueada
+#                         (en el .conf eran los "bindl": el audio)
+#    [axisbind.default]   rueda del ratón
+#    [mousebind.default]  botones del ratón
+#
+#  En TOML cada tabla se escribe UNA sola vez, por eso Audio, Rueda y
+#  Ratón están al final y no junto a su tema (las secciones lo avisan).
+#
+#  FORMATO:  "MODIFICADORES+tecla" = 'comando,argumentos'
+#   - Sin modificador, solo la tecla:  "Print" = '...'
+#   - Comillas simples '...' no escapan nada: sirven para comandos con " o $
+#   - Comillas triples '''...''' sirven si el comando lleva comillas simples '
+#   - Una misma combinación NO puede repetirse dentro de la misma tabla
+#   - Las líneas que empiezan con # están desactivadas
+# =====================================================================
+
+
+[bind.default]
+
+# ---------------------------------------------------------------------
+#  Sesión
+# ---------------------------------------------------------------------
+"SUPER+CTRL+r" = 'reload_config'
+# "SUPER+Escape" = 'quit'
+
+
+# ---------------------------------------------------------------------
+#  Rofi y lanzadores (desactivados, ahora se usa fuzzel)
+#  (PATH= para que mango encuentre los scripts de ~/.local/bin)
+# ---------------------------------------------------------------------
+# "SUPER+space" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-launch drun'
+"SUPER+slash" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-files'
+"SUPER+ALT+k" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-bw'
+# "SUPER+semicolon" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-launch emoji -theme ~/.config/rofi/themes/emoji.rasi'
+# "SUPER+SHIFT+c" = '''spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-launch calc -theme ~/.config/rofi/themes/calc.rasi -calc-command "printf '%s' '{result}' | wl-copy"'''
+# "SUPER+v" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH cliphist-rofi'
+
+
+# ---------------------------------------------------------------------
+#  Fuzzel y lanzadores
+# ---------------------------------------------------------------------
+"SUPER+space" = 'spawn,fuzzel'
+
+# Layouts
+"SUPER+ALT+space" = 'spawn,bash -c "PATH=$HOME/.local/bin:$PATH $HOME/.config/fuzzel/dmenu/layouts.sh"'
+
+# Emoji
+"SUPER+e" = 'spawn,bash -c "$HOME/.config/fuzzel/dmenu/fuzzel-emoji.sh both"'
+
+# Power Menu
+"SUPER+x" = 'spawn,bash -c "$HOME/.config/fuzzel/dmenu/fuzzel-powermenu.sh"'
+
+# Power Profile
+"SUPER+ALT+p" = 'spawn,bash -c "$HOME/.config/fuzzel/dmenu/fuzzel-profile.sh"'
+
+# Calculadora
+"SUPER+SHIFT+c" = 'spawn,bash -c "$HOME/.config/fuzzel/dmenu/fuzzel-calc.sh"'
+
+# Portapapeles
+"SUPER+v" = 'spawn,bash -c "$HOME/.config/fuzzel/dmenu/fuzzel-cliphist.sh"'
+
+
+# ---------------------------------------------------------------------
+#  Portapapeles y fondos con fsel
+# ---------------------------------------------------------------------
+# "SUPER+v" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH foot --app-id fsel-cclip -e fsel --cclip'
+"SUPER+y" = 'spawn,waypaper'
+
+
+# ---------------------------------------------------------------------
+#  Power & Session
+# ---------------------------------------------------------------------
+"SUPER+ALT+l" = 'spawn,stasis trigger lockscreen'
+# "SUPER+x" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH wlogout-launch'
+# "SUPER+ALT+p" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-powerprofile'
+
+
+# ---------------------------------------------------------------------
+#  Capturas de pantalla (grim + slurp, copian al portapapeles)
+#  Las de noctalia quedan comentadas por si vuelves a usarla
+# ---------------------------------------------------------------------
+"Print" = 'spawn_shell,grim -g "$(slurp)" - | wl-copy'
+"CTRL+Print" = 'spawn_shell,grim - | wl-copy'
+# "Print" = 'spawn,noctalia msg screenshot-region'
+# "CTRL+Print" = 'spawn,noctalia msg screenshot-fullscreen'
+# "ALT+Print" = 'spawn,noctalia msg screenshot-fullscreen pick'
+# "XF86Launch1" = 'spawn,noctalia msg screenshot-region'
+# "CTRL+XF86Launch1" = 'spawn,noctalia msg screenshot-fullscreen'
+# "ALT+XF86Launch1" = 'spawn,noctalia msg screenshot-fullscreen pick'
+
+
+# ---------------------------------------------------------------------
+#  Audio  ->  está más abajo, en [bind.default.lock]
+# ---------------------------------------------------------------------
+
+
+# ---------------------------------------------------------------------
+#  Apps
+# ---------------------------------------------------------------------
+"SUPER+Return" = 'spawn,ghostty'
+"SUPER+b" = 'spawn,brave-origin'
+"SUPER+ALT+f" = 'spawn,nautilus'
+"SUPER+ALT+o" = 'spawn,obs'
+"SUPER+ALT+c" = 'spawn,hyprpicker -a -n'
+
+
+# ---------------------------------------------------------------------
+#  TUIs como named scratchpad (mismo atajo abre y oculta)
+# ---------------------------------------------------------------------
+"SUPER+ALT+b" = 'toggle_named_scratchpad,bluetui,none,foot --app-id bluetui -e bluetui'
+"SUPER+ALT+w" = 'toggle_named_scratchpad,impala,none,foot --app-id impala -e impala'
+"SUPER+ALT+m" = 'toggle_named_scratchpad,btop,none,foot --app-id btop -e btop'
+"SUPER+ALT+a" = 'toggle_named_scratchpad,wiremix,none,foot --app-id wiremix -e wiremix -v output'
+
+
+# ---------------------------------------------------------------------
+#  Cerrar ventana
+# ---------------------------------------------------------------------
+"SUPER+q" = 'killclient,'
+"SUPER+BackSpace" = 'killclient,'
+
+
+# ---------------------------------------------------------------------
+#  Foco (flechas y hjkl)
+#  La rueda del ratón con Super está más abajo, en [axisbind.default]
+# ---------------------------------------------------------------------
+"SUPER+Left" = 'focusdir,left'
+"SUPER+Down" = 'focusdir,down'
+"SUPER+Up" = 'focusdir,up'
+"SUPER+Right" = 'focusdir,right'
+"SUPER+h" = 'focusdir,left'
+"SUPER+j" = 'focusdir,down'
+"SUPER+k" = 'focusdir,up'
+"SUPER+l" = 'focusdir,right'
+"SUPER+F1" = 'focusstack,next'
+
+
+# ---------------------------------------------------------------------
+#  Mover / intercambiar ventanas
+#  hjkl = exchange_client (intercambia) | flechas = move_client (mueve)
+# ---------------------------------------------------------------------
+# "SUPER+SHIFT+Left" = 'exchange_client,left'
+# "SUPER+SHIFT+Down" = 'exchange_client,down'
+# "SUPER+SHIFT+Up" = 'exchange_client,up'
+# "SUPER+SHIFT+Right" = 'exchange_client,right'
+"SUPER+SHIFT+h" = 'exchange_client,left'
+"SUPER+SHIFT+j" = 'exchange_client,down'
+"SUPER+SHIFT+k" = 'exchange_client,up'
+"SUPER+SHIFT+l" = 'exchange_client,right'
+"SUPER+SHIFT+Up" = 'move_client,up'
+"SUPER+SHIFT+Down" = 'move_client,down'
+"SUPER+SHIFT+Left" = 'move_client,left'
+"SUPER+SHIFT+Right" = 'move_client,right'
+
+
+# ---------------------------------------------------------------------
+#  Estado de ventana
+# ---------------------------------------------------------------------
+"SUPER+p" = 'toggleglobal,'
+"SUPER+m" = 'togglemaximizescreen,'
+"SUPER+f" = 'set_proportion,1.0'
+"SUPER+CTRL+f" = 'togglefullscreen,'
+"SUPER+t" = 'togglefloating,'
+"SUPER+Tab" = 'toggleoverview,-1'
+"SUPER+r" = 'switch_proportion_preset,'
+
+# Overlay (siempre encima) y overview con etiquetas de salto
+"SUPER+o" = 'toggleoverlay,'
+"ALT+Tab" = 'togglejump,'
+
+
+# ---------------------------------------------------------------------
+#  Tamaño (resizewin afecta sobre todo a ventanas flotantes)
+# ---------------------------------------------------------------------
+"SUPER+equal" = 'resizewin,+50,+0'
+"SUPER+minus" = 'resizewin,-50,+0'
+"SUPER+SHIFT+equal" = 'resizewin,+0,+50'
+"SUPER+SHIFT+minus" = 'resizewin,+0,-50'
+
+
+# ---------------------------------------------------------------------
+#  Tags: ir al tag (tus workspaces)
+# ---------------------------------------------------------------------
+"SUPER+1" = 'view,1,0'
+"SUPER+2" = 'view,2,0'
+"SUPER+3" = 'view,3,0'
+"SUPER+4" = 'view,4,0'
+"SUPER+5" = 'view,5,0'
+"SUPER+6" = 'view,6,0'
+"SUPER+7" = 'view,7,0'
+"SUPER+8" = 'view,8,0'
+"SUPER+9" = 'view,9,0'
+"SUPER+u" = 'viewtoleft,0'
+"SUPER+i" = 'viewtoright,0'
+
+
+# ---------------------------------------------------------------------
+#  Tags: mover la ventana al tag
+# ---------------------------------------------------------------------
+"SUPER+SHIFT+1" = 'tag,1,0'
+"SUPER+SHIFT+2" = 'tag,2,0'
+"SUPER+SHIFT+3" = 'tag,3,0'
+"SUPER+SHIFT+4" = 'tag,4,0'
+"SUPER+SHIFT+5" = 'tag,5,0'
+"SUPER+SHIFT+6" = 'tag,6,0'
+"SUPER+SHIFT+7" = 'tag,7,0'
+"SUPER+SHIFT+8" = 'tag,8,0'
+"SUPER+SHIFT+9" = 'tag,9,0'
+"SUPER+SHIFT+u" = 'tagtoleft,0'
+"SUPER+SHIFT+i" = 'tagtoright,0'
+
+
+# ---------------------------------------------------------------------
+#  Monitores
+# ---------------------------------------------------------------------
+"SUPER+CTRL+h" = 'focusmon,left'
+"SUPER+CTRL+l" = 'focusmon,right'
+"SUPER+CTRL+Left" = 'focusmon,left'
+"SUPER+CTRL+Right" = 'focusmon,right'
+"SUPER+SHIFT+CTRL+h" = 'tagmon,left'
+"SUPER+SHIFT+CTRL+l" = 'tagmon,right'
+"SUPER+SHIFT+CTRL+Left" = 'tagmon,left'
+"SUPER+SHIFT+CTRL+Right" = 'tagmon,right'
+
+
+# ---------------------------------------------------------------------
+#  Scratchpad (special workspace)
+# ---------------------------------------------------------------------
+"SUPER+s" = 'toggle_special_tag'
+"SUPER+SHIFT+s" = 'tag_special_tag'
+"SUPER+CTRL+s" = 'tag_special_silent'
+
+
+# ---------------------------------------------------------------------
+#  Layouts
+# ---------------------------------------------------------------------
+"SUPER+n" = 'spawn,foot --app-id layout-picker -e ~/.config/mango/layout.sh'
+"SUPER+CTRL+1" = 'setlayout,scroller'
+"SUPER+CTRL+2" = 'setlayout,dwindle'
+"SUPER+CTRL+3" = 'setlayout,tile'
+
+
+# ---------------------------------------------------------------------
+#  Columnas y pestañas (scroller)
+# ---------------------------------------------------------------------
+# SUPER+[ y ]: meter/sacar la ventana de la columna vecina
+"SUPER+BracketLeft" = 'scroller_stack,left'
+"SUPER+BracketRight" = 'scroller_stack,right'
+"SUPER+SHIFT+BracketLeft" = 'scroller_stack,down'
+"SUPER+SHIFT+BracketRight" = 'scroller_stack,up'
+
+# SUPER+; y SUPER+': cambiar de pestaña dentro de un grupo
+"SUPER+semicolon" = 'groupfocus,prev'
+"SUPER+apostrophe" = 'groupfocus,next'
+
+# Prueba para comprobar que la coma llega a mango (desactivada)
+# "SUPER+comma" = 'spawn,notify-send "coma funciona"'
+
+# Crear / deshacer grupos (pestañas)
+"SUPER+SHIFT+comma" = 'groupjoin,left'
+"SUPER+SHIFT+period" = 'groupjoin,right'
+"SUPER+CTRL+comma" = 'groupleave'
+"SUPER+ALT+comma" = 'togglegroupbar'
+
+# Enfoca las ventanas (anterior / siguiente de la pila, da la vuelta)
+"SUPER+comma" = 'focusstack,prev'
+"SUPER+period" = 'focusstack,next'
+
+
+# =====================================================================
+#  [bind.default.lock]  Funcionan también con la pantalla bloqueada
+#  (en el .conf eran "bindl")
+# =====================================================================
+# [bind.default.lock]
+
+# ---------------------------------------------------------------------
+#  Audio: sube/baja/silencia y manda el valor a wob (barra en pantalla)
+# ---------------------------------------------------------------------
+"XF86AudioRaiseVolume" = "spawn_shell,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}' > /tmp/wobpipe"
+
+"XF86AudioLowerVolume" = "spawn_shell,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}' > /tmp/wobpipe"
+
+"XF86AudioMute" = "spawn_shell,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && (wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -q '\\[MUTED\\]' && echo 0 || wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk '{print int($2*100)}') > /tmp/wobpipe"
+
+# Versiones anteriores, desactivadas
+# "XF86AudioRaiseVolume" = 'spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+'
+# "XF86AudioLowerVolume" = 'spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-'
+# "XF86AudioMute" = 'spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle'
+# "XF86AudioRaiseVolume" = 'spawn,noctalia msg volume-up'
+# "XF86AudioLowerVolume" = 'spawn,noctalia msg volume-down'
+# "XF86AudioMute" = 'spawn,noctalia msg volume-mute'
+
+
+# =====================================================================
+#  [axisbind.default]  Rueda del ratón
+# =====================================================================
+[axisbind.default]
+
+# Rueda del ratón con Super: foco izquierda / derecha
+"SUPER+UP" = 'focusdir,left'
+"SUPER+DOWN" = 'focusdir,right'
+
+
+# =====================================================================
+#  [mousebind.default]  Botones del ratón
+# =====================================================================
+[mousebind.default]
+
+# ---------------------------------------------------------------------
+#  Ratón
+# ---------------------------------------------------------------------
+"SUPER+btn_left" = 'moveresize,curmove'
+"SUPER+btn_right" = 'moveresize,curresize'
+"btn_middle" = 'togglemaximizescreen,0'
