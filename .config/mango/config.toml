@@ -11,10 +11,10 @@
 
 exec_once = [
     "waybar -c ~/.config/waybar/horizontal.jsonc -s ~/.config/waybar/horizontal.css",
-    "eww daemon",
     "waypaper --restore",
     "stasis",
     "mako",
+    # "wayle shell"
     "mkfifo /tmp/wobpipe && tail -f /tmp/wobpipe | wob -c /home/graplo/.config/wob/wob.ini"
 ]
 
@@ -41,7 +41,7 @@ blur_params_contrast = 0.9
 blur_params_saturation = 1.2
 
 shadows = 0
-layer_shadows = 0
+layer_shadows = 1
 shadow_only_floating = 1
 shadows_size = 10
 shadows_blur = 15
@@ -77,10 +77,10 @@ zoom_end_ratio = 0.8
 fade_in_begin_opacity = 0.5
 fade_out_begin_opacity = 0.8
 
-animation_duration_move = 280
-animation_duration_open = 250
+animation_duration_move = 250
+animation_duration_open = 150
 animation_duration_tag = 280
-animation_duration_close = 250
+animation_duration_close = 150
 animation_duration_focus = 0
 
 animation_curve_open = [0.46, 1.0, 0.29, 1]
@@ -226,18 +226,6 @@ urgent_color = 0xff5555ff
 scratchpad_color = 0x8be9fdff
 global_color = 0xff79c6ff
 overlay_color = 0x44475aff
-
-# Colores originales del ejemplo
-# root_color = 0x201b14ff
-# border_color = 0x444444ff
-# drop_color = 0x8FBA7C55
-# split_color = 0xEB441EFF
-# focus_color = 0xc9b890ff
-# maximized_screen_color = 0x89aa61ff
-# urgent_color = 0xad401fff
-# scratchpad_color = 0x516c93ff
-# global_color = 0xb153a7ff
-# overlay_color = 0x14a57cff
 
 # =====================================================================
 # TAG RULES

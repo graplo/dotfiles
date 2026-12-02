@@ -1,0 +1,9 @@
+#!/bin/bash
+
+if systemctl --user is-active --quiet llama-server.service; then
+    systemctl --user stop llama-server.service
+    echo "✅ llama.cpp apagado."
+else
+    systemctl --user start llama-server.service
+    echo "✅ llama.cpp + Qwen3.5-9B encendido."
+fi

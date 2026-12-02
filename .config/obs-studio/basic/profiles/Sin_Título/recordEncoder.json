@@ -1,1 +1,1 @@
-{"mbbrc":"disabled","rate-control":"cqp","key-int-max":120,"bitrate":0}
+{"mbbrc":"disabled","rate-control":"cqp","qpi":22,"qpp":24,"key-int-max":120,"b-frames":2,"target-usage":2}

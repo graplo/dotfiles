@@ -38,6 +38,11 @@ default_floating_size_px = { width = 1280, height = 820 }
 default_position = { x = 0, y = 0 }
 
 [[window_rule]]
+match.app_id = "^dev[.]noctalia[.]luciole-chooser$"
+default_floating = true
+default_floating_size_px = { width = 1100, height = 750 }
+
+[[window_rule]]
 match.app_id = "^(impala|bluetui|wiremix)$"
 default_scratchpad = "default"
 default_focused = true
@@ -66,3 +71,13 @@ border_color_unfocused = "#6272a4"
 # border_width = 0
 corner_radius = 0
 # shadow = false
+
+# ==============================================================================
+# PINNED WINDOWS
+# ==============================================================================
+
+[[window_rule]]
+match.is_pinned = true
+
+border_color_focused = "#FF79C6FF"
+border_color_unfocused = "#456371FF"

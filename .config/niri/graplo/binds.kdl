@@ -5,10 +5,10 @@
 //                     
 binds {
     // — Apps —
-    Mod+T              hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
+    // Mod+T              hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
     Super+Return       hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
     Super+Shift+Return hotkey-overlay-title="Kitty"         { spawn "kitty"; }
-    Super+B            hotkey-overlay-title="Open Browser"  { spawn "firefox"; }
+    Super+B            hotkey-overlay-title="Open Browser"  { spawn "brave-origin"; }
     Super+Shift+O      hotkey-overlay-title="Open OBS"      { spawn "obs"; }
     Mod+Alt+F          hotkey-overlay-title="Files"         { spawn "nautilus"; }
 
@@ -28,7 +28,7 @@ binds {
     Mod+Y         hotkey-overlay-title="Noctalia Wallpapers"    { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
     Super+X       hotkey-overlay-title="Noctalia Session"       { spawn "noctalia" "msg" "panel-toggle" "session"; }
     Mod+P         hotkey-overlay-title="Noctalia Power Profile" { spawn "noctalia" "msg" "power-cycle"; }
-    Mod+Alt+L     hotkey-overlay-title="Lock Screen"            { spawn "noctalia" "msg" "session" "lock"; }
+    Ctrl+Alt+L     hotkey-overlay-title="Lock Screen"            { spawn "noctalia" "msg" "session" "lock"; }
     Mod+Comma     hotkey-overlay-title="Noctalia Settings"      { spawn "noctalia" "msg" "settings-toggle"; }
     Mod+slash     hotkey-overlay-title="Noctalia File Search"   { spawn "noctalia" "msg" "panel-toggle" "nightwatch75/file-search:panel"; }
 
@@ -62,7 +62,7 @@ binds {
     Mod+Shift+E { quit; }
 
     // — Utilidades —
-    Mod+M hotkey-overlay-title="Task Manager"   { spawn "foot" "--title" "btop" "-e" "btop"; }
+    Mod+Alt+M hotkey-overlay-title="Task Manager"   { spawn "foot" "--title" "btop" "-e" "btop"; }
     // Mod+Y hotkey-overlay-title="Wallpapers"     { spawn "waypaper"; }
     // Mod+N hotkey-overlay-title="Notificaciones" { spawn "swaync-client" "-t"; }
 
@@ -131,14 +131,14 @@ binds {
     Mod+U             { focus-workspace-down; }
     Mod+Page_Up       { focus-workspace-up; }
     Mod+Page_Down     { focus-workspace-down; }
-    Mod+Shift+I       { move-workspace-up; }
-    Mod+Shift+U       { move-workspace-down; }
+    Mod+Ctrl+I       { move-workspace-up; }
+    Mod+Ctrl+U       { move-workspace-down; }
     Mod+Shift+Page_Up   { move-workspace-up; }
     Mod+Shift+Page_Down { move-workspace-down; }
     Mod+Ctrl+Up       { move-column-to-workspace-up; }
     Mod+Ctrl+Down     { move-column-to-workspace-down; }
-    Mod+Ctrl+I        { move-column-to-workspace-up; }
-    Mod+Ctrl+U        { move-column-to-workspace-down; }
+    Mod+Shift+I        { move-column-to-workspace-up; }
+    Mod+Shift+U        { move-column-to-workspace-down; }
     Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
@@ -165,6 +165,11 @@ binds {
     Mod+Shift+Down  { move-window-down; }
     Mod+Shift+Up    { move-window-up; }
     Mod+Shift+Right { move-column-right; }
+
+    // Intercambiar solo la ventana enfocada con la columna adyacente
+    Mod+Alt+h { swap-window-left; }
+    Mod+Alt+l { swap-window-right; }
+    
 
     // — Monitores —
     Mod+Ctrl+H { focus-monitor-left; }
@@ -199,8 +204,8 @@ binds {
     Mod+Ctrl+End  { move-column-to-last; }
 
     // — Floating / Tiling — posible cambio
-    Mod+Shift+T { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+T { toggle-window-floating; }
+    Mod+Shift+T { switch-focus-between-floating-and-tiling; }
 
     // — Columnas —
     Mod+BracketLeft  { consume-or-expel-window-left; }

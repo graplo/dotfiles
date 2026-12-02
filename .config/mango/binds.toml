@@ -28,6 +28,20 @@
 [bind.default]
 
 # ---------------------------------------------------------------------
+#  Noctalia
+# ---------------------------------------------------------------------
+# "SUPER+space" = 'spawn,noctalia msg panel-toggle launcher'
+# "SUPER+v" = 'spawn,noctalia msg panel-toggle clipboard'
+# "SUPER+y" = 'spawn,noctalia msg panel-toggle wallpaper'
+# "SUPER+SHIFT+c" = 'spawn,noctalia msg panel-toggle launcher /calc'
+# "SUPER+e" = 'spawn,noctalia msg panel-toggle launcher /emo'
+# "SUPER+x" = 'spawn,noctalia msg panel-toggle session'
+# "SUPER+CTRL+p" = 'spawn,noctalia msg power-cycle'
+# "SUPER+ALT+period" = 'spawn,noctalia msg session lock'
+# "SUPER+ALT+s" = 'spawn,noctalia msg settings-toggle'
+# "SUPER+slash" = 'spawn,noctalia msg panel-toggle nightwatch75/file-search:panel'
+
+# ---------------------------------------------------------------------
 #  Sesión
 # ---------------------------------------------------------------------
 "SUPER+CTRL+r" = 'reload_config'
@@ -39,8 +53,8 @@
 #  (PATH= para que mango encuentre los scripts de ~/.local/bin)
 # ---------------------------------------------------------------------
 # "SUPER+space" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-launch drun'
-"SUPER+slash" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-files'
-"SUPER+ALT+k" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-bw'
+# "SUPER+slash" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-files'
+# "SUPER+ALT+k" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-bw'
 # "SUPER+semicolon" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-launch emoji -theme ~/.config/rofi/themes/emoji.rasi'
 # "SUPER+SHIFT+c" = '''spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-launch calc -theme ~/.config/rofi/themes/calc.rasi -calc-command "printf '%s' '{result}' | wl-copy"'''
 # "SUPER+v" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH cliphist-rofi'
@@ -80,7 +94,7 @@
 # ---------------------------------------------------------------------
 #  Power & Session
 # ---------------------------------------------------------------------
-"SUPER+ALT+l" = 'spawn,stasis trigger lockscreen'
+# "CTRL+ALT+l" = 'spawn,stasis trigger lockscreen'
 # "SUPER+x" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH wlogout-launch'
 # "SUPER+ALT+p" = 'spawn_shell,PATH=$HOME/.local/bin:$PATH rofi-powerprofile'
 
@@ -90,6 +104,7 @@
 #  Las de noctalia quedan comentadas por si vuelves a usarla
 # ---------------------------------------------------------------------
 "Print" = 'spawn_shell,grim -g "$(slurp)" - | wl-copy'
+"SHIFT+Print" = 'spawn_shell,grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
 "CTRL+Print" = 'spawn_shell,grim - | wl-copy'
 # "Print" = 'spawn,noctalia msg screenshot-region'
 # "CTRL+Print" = 'spawn,noctalia msg screenshot-fullscreen'
@@ -143,7 +158,13 @@
 "SUPER+k" = 'focusdir,up'
 "SUPER+l" = 'focusdir,right'
 "SUPER+F1" = 'focusstack,next'
+# Enfoca las ventanas (anterior / siguiente de la pila, da la vuelta)
+"ALT+l" = 'focusstack,prev'
+"ALT+h" = 'focusstack,next'
 
+# Selector visual de ventanas (Switcher)
+"ALT+Tab" = 'switcher,next'
+"ALT+SHIFT+Tab" = 'switcher,prev'
 
 # ---------------------------------------------------------------------
 #  Mover / intercambiar ventanas
@@ -171,12 +192,12 @@
 "SUPER+f" = 'set_proportion,1.0'
 "SUPER+CTRL+f" = 'togglefullscreen,'
 "SUPER+t" = 'togglefloating,'
-"SUPER+Tab" = 'toggleoverview,-1'
+"SUPER+SHIFT+Tab" = 'toggleoverview,-1'
 "SUPER+r" = 'switch_proportion_preset,'
 
 # Overlay (siempre encima) y overview con etiquetas de salto
 "SUPER+o" = 'toggleoverlay,'
-"ALT+Tab" = 'togglejump,'
+"SUPER+Tab" = 'togglejump,'
 
 
 # ---------------------------------------------------------------------
@@ -272,10 +293,6 @@
 "SUPER+CTRL+comma" = 'groupleave'
 "SUPER+ALT+comma" = 'togglegroupbar'
 
-# Enfoca las ventanas (anterior / siguiente de la pila, da la vuelta)
-"SUPER+comma" = 'focusstack,prev'
-"SUPER+period" = 'focusstack,next'
-
 
 # =====================================================================
 #  [bind.default.lock]  Funcionan también con la pantalla bloqueada
@@ -296,10 +313,12 @@
 # "XF86AudioRaiseVolume" = 'spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+'
 # "XF86AudioLowerVolume" = 'spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-'
 # "XF86AudioMute" = 'spawn,wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle'
+# Teclas multimedia (Noctalia)
 # "XF86AudioRaiseVolume" = 'spawn,noctalia msg volume-up'
 # "XF86AudioLowerVolume" = 'spawn,noctalia msg volume-down'
 # "XF86AudioMute" = 'spawn,noctalia msg volume-mute'
-
+# "XF86MonBrightnessUp" = 'spawn,noctalia msg brightness-up'
+# "XF86MonBrightnessDown" = 'spawn,noctalia msg brightness-down'
 
 # =====================================================================
 #  [axisbind.default]  Rueda del ratón

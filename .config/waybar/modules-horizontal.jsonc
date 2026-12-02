@@ -45,8 +45,10 @@
     "interval": 1800,
     "exec": "~/.config/waybar/scripts/weather.sh",
     "tooltip": false,
-    "on-click": "foot --title weathr -e weathr",
-    "on-click-middle": "foot --title weathr -e weathr",
+    // "on-click": "foot --title weathr -e weathr",
+    "on-click": "~/.config/waybar/scripts/popup.sh weathr weathr",
+    // "on-click-middle": "foot --title weathr -e weathr",
+    "on-click-middle": "~/.config/waybar/scripts/popup.sh weathr weathr",
     "on-click-right": "~/.config/waybar/scripts/weather-notify.sh"
   },
   // "clock": {
@@ -57,9 +59,10 @@
   // },
   "clock": {
     "interval": 60,
-    "format": "[ {:%H:%M • %a %d %b} ]",
+    "format": "[  {:%H:%M  •  %a %d %b}  ]",
     "tooltip-format": "<tt><small>{calendar}</small></tt>",
-    "on-click": "foot --title timr -e timr",
+    // "on-click": "foot --title timr -e timr",
+    "on-click": "~/.config/waybar/scripts/popup.sh timr timr",
     "calendar": {
       "mode": "month",
       "mode-mon-col": 3,
@@ -133,7 +136,7 @@
   // ===================================================================
   "mango/workspaces": {
     "format": "{icon}<span size='10pt' rise='-2pt'>{index}</span>",
-    "hide-empty": false,
+    "hide-empty": true,
     "tag-filter": [
       1,
       2,
@@ -158,7 +161,7 @@
   // [dp] Título de la ventana enfocada (largo máximo distinto por barra)
   "mango/window": {
     "format": "{}",
-    "max-length": 30,
+    "max-length": 45,
     "icon": true,
     "icon-size": 15
   },
@@ -188,7 +191,9 @@
       "stopped": "󰓛"
     },
     "on-click": "playerctl play-pause",
-    "on-click-right": "playerctl next",
+    "on-click-right": "~/.config/waybar/scripts/popup.sh mpris sh -c 'fum -p $(playerctl metadata --format \"{{playerName}}\" 2>/dev/null || echo mpd)'",
+    // "on-click-right": "foot --app-id=mpris --title=mpris -e sh -c 'fum -p $(playerctl metadata --format \"{{playerName}}\" 2>/dev/null || echo mpd)'",
+    // "on-click-right": "playerctl next",
     "on-click-middle": "playerctl previous",
     "tooltip": true,
     "tooltip-format": "{title}"
@@ -202,46 +207,53 @@
       "transition-left-to-right": false
     },
     "modules": [
-      "custom/menu#dp",
-      "tray#dp"
+      "custom/menu",
+      "tray"
     ]
   },
   // Flecha que despliega la bandeja
-  "custom/menu#dp": {
+  "custom/menu": {
     "format": "<span size='11pt'>󰅁</span>",
     "tooltip": false
   },
   // [dp] Bandeja del sistema
-  "tray#dp": {
+  "tray": {
     "spacing": 8,
     "reverse-direction": true,
     "icon-size": 12,
     "show-passive-items": false
   },
+  // Monitorización del sistema
+  "group/system": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 400,
+      "children-class": "system",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/system",
+      "custom/bracketsl",
+      "cpu",
+      "custom/slash",
+      "temperature",
+      "custom/slash",
+      "memory",
+      "custom/bracketsr"
+    ]
+  },
+  // Indicador del grupo
+  "custom/system": {
+    "format": "<span size='11pt'>󰅁󰍛</span>",
+    "tooltip": false
+  },
   "cpu": {
     "interval": 10,
     "format": " {}%",
     "max-length": 10,
-    "on-click": "foot --title btop -e btop"
+    // "on-click": "foot --title btop -e btop"
+    "on-click": "~/.config/waybar/scripts/popup.sh btop btop"
   },
-  // "memory": {
-  //   "interval": 30,
-  //   "format": " {used:0.1f}G"
-  // },
-  // "memory": {
-  //   "interval": 30,
-  //   "format": "{icon} {used:0.1f}G",
-  //   "format-icons": {
-  //     "low": "󰾆",
-  //     "medium": "󰾅",
-  //     "high": "󰓅"
-  //   },
-  //   "states": {
-  //     "medium": 50,
-  //     "high": 80
-  //   },
-  //   "tooltip": true
-  // },
   "memory": {
     "interval": 30,
     "format": "{icon} {used:0.1f}G",
@@ -255,7 +267,8 @@
       "critical": 80
     },
     "tooltip": true,
-    "on-click": "foot --title nvtop -e nvtop"
+    // "on-click": "foot --title nvtop -e nvtop"
+    "on-click": "~/.config/waybar/scripts/popup.sh nvtop nvtop"
   },
   "temperature": {
     "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
@@ -271,7 +284,8 @@
     "format-warning": "{icon} {temperatureC}°C",
     "format-critical": "{icon} {temperatureC}°C",
     "tooltip": true,
-    "on-click": "foot --title htop -e htop"
+    // "on-click": "foot --title htop -e htop"
+    "on-click": "~/.config/waybar/scripts/popup.sh htop htop"
   },
   // "temperature": {
   //   "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
@@ -282,7 +296,7 @@
   //   "tooltip": true
   // },
   // [dp] Red
-  "network#dp": {
+  "network": {
     "format-icons": {
       "wifi": [
         "<span size='11pt'>󰤯</span>",
@@ -301,13 +315,14 @@
     "format-disabled": "{icon}",
     "interval": 5,
     "tooltip-format": "{ifname}\t{ipaddr}",
-    "on-click": "sh -c 'rfkill unblock wifi && foot --title impala -e impala'",
+    // "on-click": "sh -c 'rfkill unblock wifi && foot --title impala -e impala'",
+    "on-click": "~/.config/waybar/scripts/popup.sh impala sh -c 'rfkill unblock wifi; exec impala'",
     "on-click-right": "nm-connection-editor",
     "tooltip": true,
     "max-length": 20
   },
   // [dp] Bluetooth: clic = encender/apagar, derecho = bluetui
-  "bluetooth#dp": {
+  "bluetooth": {
     "interval": 5,
     "format-on": "<span size='11pt'>󰂯</span>",
     "format-off": "<span size='11pt'>󰂲</span>",
@@ -319,7 +334,8 @@
     "tooltip-format-enumerate-connected": "{device_address}",
     "tooltip-format-enumerate-connected-battery": "{device_address} | Battery: {device_battery_percentage}%",
     "on-click": "rfkill toggle bluetooth",
-    "on-click-right": "sh -c 'rfkill unblock bluetooth && foot --title bluetui -e bluetui'"
+    // "on-click-right": "sh -c 'rfkill unblock bluetooth && foot --title bluetui -e bluetui'"
+    "on-click-right": "~/.config/waybar/scripts/popup.sh bluetui sh -c 'rfkill unblock bluetooth; exec bluetui'"
   },
   // [dp] Volumen de salida
   "pulseaudio#vol": {
@@ -338,7 +354,8 @@
     "format-muted": "<span size='12pt'>󰝟</span> {volume}%",
     "scroll-step": 5,
     "reverse-scrolling": true,
-    "on-click": "foot --title wiremix -e wiremix",
+    // "on-click": "foot --title wiremix -e wiremix",
+    "on-click": "~/.config/waybar/scripts/popup.sh wiremix wiremix",
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "tooltip": true,
     "tooltip-format": "Volume: {volume}%\n{desc}"
@@ -349,7 +366,8 @@
     "format-source": "<span size='12pt'>󰍬</span>",
     "format-source-muted": "<span size='12pt'>󰍭</span>",
     "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
-    "on-click-right": "foot --title wiremix -e wiremix --tab recording",
+    // "on-click-right": "foot --title wiremix -e wiremix --tab recording",
+    "on-click-right": "~/.config/waybar/scripts/popup.sh wiremix-mic wiremix --tab recording",
     "tooltip": false
   },
   // [dp] Brillo del monitor: solo muestra el nivel, clic abre brightctrl
@@ -361,15 +379,33 @@
     "tooltip": true,
     "on-scroll-up": "brightctrl set all +5",
     "on-scroll-down": "brightctrl set all -5",
-    "on-click": "foot --title brightctrl -e brightctrl"
+    // "on-click": "foot --title brightctrl -e brightctrl"
+    "on-click": "~/.config/waybar/scripts/popup.sh brightctrl brightctrl"
   },
+  // "custom/stasis": {
+  //   "exec": "~/.config/waybar/scripts/stasis-status.sh",
+  //   "return-type": "json",
+  //   "format": "{}",
+  //   "interval": 2,
+  //   "on-click": "stasis toggle-inhibit",
+  //   "tooltip": true
+  // },
   "custom/stasis": {
-    "exec": "~/.config/waybar/scripts/stasis-status.sh",
-    "return-type": "json",
-    "format": "{}",
-    "interval": 2,
+    "exec": "stasis info --json",
+    "format": "{icon}",
+    "format-icons": {
+      "manually_inhibited": "󰅶",
+      "idle_active": "󰾪",
+      "idle_waiting": "󰾪",
+      "idle_inhibited": "󰾪",
+      "locked": "󰾪",
+      "not_running": "?"
+    },
+    "tooltip": true,
     "on-click": "stasis toggle-inhibit",
-    "tooltip": true
+    "interval": 2,
+    "restart-interval": 2,
+    "return-type": "json"
   },
   // [dp] Menú de apagado
   "custom/powermenu": {
@@ -382,7 +418,7 @@
   // ===================================================================
   "mango/workspaces#hdmi": {
     "format": "{icon}<span size='8pt' rise='-1pt'>{index}</span>",
-    "hide-empty": false,
+    "hide-empty": true,
     "tag-filter": [
       1,
       2,
@@ -407,7 +443,7 @@
   // [hdmi] Título de la ventana enfocada (largo máximo distinto por barra)
   "mango/window#hdmi": {
     "format": "{}",
-    "max-length": 20,
+    "max-length": 40,
     "icon": true,
     "icon-size": 13
   },
@@ -445,7 +481,9 @@
       "stopped": "󰓛"
     },
     "on-click": "playerctl play-pause",
-    "on-click-right": "playerctl next",
+    // "on-click-right": "foot --app-id=mpris --title=mpris -e sh -c 'fum -p $(playerctl metadata --format \"{{playerName}}\" 2>/dev/null || echo mpd)'",
+    // "on-click-right": "playerctl next",
+    "on-click-right": "~/.config/waybar/scripts/popup.sh mpris sh -c 'fum -p $(playerctl metadata --format \"{{playerName}}\" 2>/dev/null || echo mpd)'",
     "on-click-middle": "playerctl previous",
     "tooltip": true,
     "tooltip-format": "{title}"
@@ -513,7 +551,8 @@
     "format-disabled": "{icon}",
     "interval": 5,
     "tooltip-format": "{ifname}\t{ipaddr}",
-    "on-click": "sh -c 'rfkill unblock wifi && foot --title impala -e impala'",
+    // "on-click": "sh -c 'rfkill unblock wifi && foot --title impala -e impala'",
+    "on-click": "~/.config/waybar/scripts/popup.sh impala sh -c 'rfkill unblock wifi && exec impala'",
     "on-click-right": "nm-connection-editor",
     "tooltip": true,
     "max-length": 20
@@ -531,7 +570,8 @@
     "tooltip-format-enumerate-conected": "{device_address}",
     "tooltip-format-enumerate-conncted-battery": "{device_address} | Battery: {device_battery_percentage}%",
     "on-click": "rfkill toggle bluetooh",
-    "on-click-right": "sh -c 'rfkill unblock bluetooth && foot --title bluetui -e bluetui'"
+    // "on-click-right": "sh -c 'rfkill unblock bluetooth && foot --title bluetui -e bluetui'"
+    "on-click-right": "~/.config/waybar/scripts/popup.sh bluetui sh -c 'rfkill unblock bluetooth && exec bluetui'"
   },
   // [hdmi] Volumen de salida
   "pulseaudio#vol-hdmi": {
@@ -556,7 +596,8 @@
     "format-source": "<span size='10pt'>󰍬</span>",
     "format-source-muted": "<span size='10pt'>󰍭</span>",
     "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
-    "on-click-right": "foot --title wiremix -e wiremix --tab recording",
+    // "on-click-right": "foot --title wiremix -e wiremix --tab recording",
+    "on-click-right": "~/.config/waybar/scripts/popup.sh wiremix-mic wiremix --tab recording",
     "tooltip": false
   },
   // [hdmi] Menú de apagado

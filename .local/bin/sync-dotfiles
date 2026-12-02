@@ -23,6 +23,7 @@ dirs=(
     fastfetch
     fish
     foot
+    fuzzel
     fsel
     ghostty
     gtk-3.0
@@ -30,9 +31,11 @@ dirs=(
     helix
     kitty
     mako
+    mango
     mpd
     mpv
     niri
+    noctalia
     obs-studio
     peaclock
     presenterm
@@ -42,6 +45,7 @@ dirs=(
     swaync
     swaylock
     stasis
+    umbriel
     walker
     waybar
     wob

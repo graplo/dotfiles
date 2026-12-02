@@ -52,9 +52,16 @@ app_id = 'impala'
 
 [[rule.window_rule]]
 is_named_scratchpad = 1
-width = 1000
+width = 1200
 height = 800
 app_id = 'btop'
+
+# Wiremix (audio)
+[[rule.window_rule]]
+is_named_scratchpad = 1
+width = 1000
+height = 700
+app_id = 'wiremix'
 
 # Selector de layouts (SUPER+n)
 [[rule.window_rule]]
@@ -81,13 +88,6 @@ width = 1100
 height = 880
 app_id = '^foot$'
 
-# Btop
-[[rule.window_rule]]
-is_floating = 1
-width = 1259
-height = 871
-app_id = '^foot$'
-title = '^btop$'
 
 # Weathr (clima)
 [[rule.window_rule]]
@@ -106,29 +106,7 @@ height = 0.40
 app_id = '^foot$'
 title = '^peaclock$'
 
-# Impala (WiFi)
-[[rule.window_rule]]
-is_floating = 1
-width = 850
-height = 880
-app_id = '^foot$'
-title = '^impala$'
 
-# Bluetui (Bluetooth)
-[[rule.window_rule]]
-is_floating = 1
-width = 850
-height = 780
-app_id = '^foot$'
-title = '^bluetui$'
-
-# Wiremix (audio)
-[[rule.window_rule]]
-is_floating = 1
-width = 1000
-height = 700
-app_id = '^foot$'
-title = '^wiremix$'
 
 # Fsel (lanzador)
 [[rule.window_rule]]
@@ -138,19 +116,19 @@ height = 687
 app_id = '^foot$'
 title = '^fsel$'
 
-
 # ---------------------------------------------------------------------
 #  Foot: ventanas de los paneles de la barra
 #  La posición se ajustará posteriormente con offsetx/offsety.
 # ---------------------------------------------------------------------
 
-# Timr / pomodoro
+# Timr - tiempo - pomodoro - etc
 [[rule.window_rule]]
 is_floating = 1
 width = 1034
 height = 475
-app_id = '^foot$'
-title = '^timr$'
+offset_x = 0
+offset_y = -98
+app_id = '^popup-timr$'
 
 # Clima
 [[rule.window_rule]]
@@ -173,16 +151,74 @@ title = '^calendar$'
 is_floating = 1
 width = 489
 height = 208
-app_id = '^foot$'
-title = '^mpris$'
+offset_x = 0
+offset_y = -98
+app_id = '^popup-mpris$'
 
 # Control de brillo
 [[rule.window_rule]]
 is_floating = 1
 width = 835
 height = 505
-app_id = '^foot$'
-title = '^brightctrl$'
+app_id = '^popup-brightctrl$'
+
+# Impala - wifi panel
+[[rule.window_rule]]
+is_floating = 1
+width = 700
+height = 880
+app_id = '^popup-impala$'
+
+
+# Impala - wifi panel
+[[rule.window_rule]]
+is_floating = 1
+width = 700
+height = 880
+app_id = '^popup-impala$'
+
+# Bluetui - bluetooth panel
+[[rule.window_rule]]
+is_floating = 1
+width = 700
+height = 880
+app_id = '^popup-bluetui$'
+
+# Btop
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 800
+app_id = '^popup-btop$'
+
+# nvtop
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 800
+app_id = '^popup-nvtop$'
+
+# htop
+[[rule.window_rule]]
+is_floating = 1
+width = 1200
+height = 800
+app_id = '^popup-htop$'
+
+# Wiremix (audio)
+[[rule.window_rule]]
+is_floating = 1
+width = 1000
+height = 700
+app_id = '^popup-wiremix'
+
+# Weathr (clima)
+[[rule.window_rule]]
+is_floating = 1
+width = 1280
+height = 720
+app_id = '^popup-weathr$'
+
 
 
 # ---------------------------------------------------------------------
@@ -207,3 +243,8 @@ layer_name = 'rofi'
 [[rule.layer_rule]]
 animation_type_close = 'zoom'
 layer_name = 'rofi'
+
+# Brave Origin
+[[rule.window_rule]]
+scroller_proportion = 1.0
+app_id = '^brave-origin$'

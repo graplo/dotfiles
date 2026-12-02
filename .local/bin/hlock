@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
-WALL=$(awww query | sed -n 's/.*image: //p')
+WALL=$(awww query 2>/dev/null | sed -n 's/.*image: //p' | head -n1)
 
-if [[ -n "$WALL" ]]; then
+if [[ -n "$WALL" && -f "$WALL" ]]; then
     ln -sf "$WALL" ~/.config/hypr/wallpaper/current
 fi
 

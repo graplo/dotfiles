@@ -4,7 +4,9 @@
    BASE (las dos barras)
    ===================================================================== */
 * {
-  font-family: "JetBrainsMono Nerd Font Propo";
+  font-family: "Ubuntu", "JetBrainsMono Nerd Font Propo";
+  /* font-weight: bold; */
+  /* font-family: "Ubuntu"; */
   border-radius: 0;
   box-shadow: none;
 }
@@ -16,12 +18,18 @@ window#waybar {
 
 /* Tamaño de letra y espacios por monitor */
 window#waybar.DP-2 * {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 window#waybar.HDMI-A-1 * {
   font-size: 11px;
 }
+
+/* #clock, */
+/* #window { */
+/* font-family: "Ubuntu"; */
+/* font-weight: normal; */
+/* } */
 
 /* Hover común */
 #network:hover,
@@ -282,15 +290,30 @@ window#waybar.HDMI-A-1 #workspaces button {
   color: @color1;
 }
 
-#custom-stasis.paused {
+/* #custom-stasis.paused { */
+/* color: @color4; */
+/* } */
+
+/* #custom-stasis.active { */
+/* color: @foreground; */
+/* } */
+
+/* #custom-stasis.unknown { */
+/* color: @color8; */
+/* } */
+
+#custom-stasis.manually_inhibited {
   color: @color4;
 }
 
-#custom-stasis.active {
+#custom-stasis.idle_active,
+#custom-stasis.idle_waiting,
+#custom-stasis.idle_inhibited,
+#custom-stasis.locked {
   color: @foreground;
 }
 
-#custom-stasis.unknown {
+#custom-stasis.not_running {
   color: @color8;
 }
 
@@ -310,13 +333,17 @@ tooltip * {
 
 #custom-bracketsr,
 #custom-bracketsl {
-  color: @color8;
-  margin: 0 -2px;
+  color: @color6;
+  padding: 0 1px;
+  margin: 0;
+  font-style: normal;
 }
 
 #custom-slash {
-  color: @color8;
-  margin: 0 -2px;
+  color: @color6;
+  padding: 0 1px;
+  margin: 0;
+  font-style: normal;
 }
 
 /* Perfiles de energía power profile */
@@ -330,5 +357,15 @@ tooltip * {
 }
 
 #power-profiles-daemon.power-saver {
+  color: @color2;
+}
+
+#cpu,
+#temperature,
+#memory {
+  margin: 0 6px;
+}
+
+#custom-system {
   color: @color2;
 }
